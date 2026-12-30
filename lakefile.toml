@@ -1,0 +1,44 @@
+name = "liu1912"
+defaultTargets = ["Solution", "Instances", "Divisors", "Ramification", "Laurent", "FixedField", "Frames", "Surjection", "Descent", "LocalPoints", "Unramified"]
+
+[leanOptions]
+autoImplicit = false
+relaxedAutoImplicit = false
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.36.0"
+
+[[lean_lib]]
+name = "Solution"
+
+[[lean_lib]]
+name = "Instances"
+
+[[lean_lib]]
+name = "Divisors"
+
+[[lean_lib]]
+name = "Ramification"
+
+[[lean_lib]]
+name = "Laurent"
+
+[[lean_lib]]
+name = "FixedField"
+
+[[lean_lib]]
+name = "Frames"
+
+[[lean_lib]]
+name = "Surjection"
+
+[[lean_lib]]
+name = "Descent"
+
+[[lean_lib]]
+name = "LocalPoints"
+
+[[lean_lib]]
+name = "Unramified"

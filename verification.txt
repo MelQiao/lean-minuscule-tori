@@ -1,0 +1,951 @@
+f662ed2556a2cb9e3957956982ca30053db1976057b8458ed29d5932318959d0 Solution.lean
+173f8148c9b107ed9c1629b8dafdb786a4b1e92a8650fd3ba824cbcdd1c226b4 Instances.lean
+2db10df67693bb0213589e16d96c2fb62735f42a7fee4173ca4f369dc5e5ee7f Divisors.lean
+466c45af24ca84ed76a2debbec596ee2f3c75c47195ee14adbd805b8c72d6ae2 Ramification.lean
+ac64a72f04645d6f4b416a47e87b691c7ff3beb16d37e67239253c85138c8d74 Laurent.lean
+e6333d532496e163d67a3fa69f678a7d17011eeb9e46bab14b8215cd3604d3ad FixedField.lean
+e05e0f0ea9362f5fd6b9bed69398aca9568af79633532d1b2d171bc154ab4f1b Frames.lean
+f4a73c852a6fdcd317864702bac62e8cc085db371f8f02bda7fe88e68fcd2dd0 Surjection.lean
+26f641024ab32d0e9c0d88887cab955e1e838e1f3cb4e3205b637fbb1967de80 Descent.lean
+d4cf87249b34b302eec9a1164a384efe54a72f6b1206f62b7af6b36ea6cf1c72 LocalPoints.lean
+f1a94a1642e798cc0998e08b10a244f42a9475b53361901950750b4e156b060f Unramified.lean
+afcc09540afd90dd4a3411a1fa99d018d1550b5006b7c45e2de9c6782b51023c Audit.lean
+87ee635034bc7c1e225c8eef16d488fe71f6fa2c67b869984fd112fa7b49be31 check_root_data.py
+55b95f09a32cab030ded23b67454f5206a8141d26c94f198898a990b71323a51 make_tables.py
+582a63f8f9c5128067b688778c1051cf1464c3ca9d57b9325025c051c29b774a lean-toolchain
+e31e2c3ff9b2fd1fee2c47436675d6c7449729e7bcd7b9b2799bf68ab5bbc58a lakefile.toml
+f727b6230f9280bc27160ee3869f3c2de48c02f0d5e00000527c9a0aa1052074 lake-manifest.json
+$ lean --version
+Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Generated table block matches.
+$ python3 -B check_root_data.py
+E6: roots=72, weights=54, orbits=[27, 27], index=3, classes=[(1,), (2,)], diagram actions=2
+D4: roots=24, weights=24, orbits=[8, 8, 8], index=4, classes=[(1, 0), (0, 1), (1, 1)], diagram actions=6
+$ lake --wfail build Solution Instances Divisors Ramification Laurent FixedField Frames Surjection Descent LocalPoints Unramified
+✔ [5238/5240] Built LocalPoints (6.1s)
+Build completed successfully (5240 jobs).
+$ lake env lean -DwarningAsError=true Audit.lean
+def Liu1912.Table.conclusion : {r n : ℕ} → [inst : NeZero n] → {k : ℤ} → Liu1912.Table n r k → (Fin n → Fin n) → Prop :=
+fun {r n} [NeZero n] {k} B extra =>
+  B.data.relPrime {w | B.Move extra w} {s | B.Reflection s} = B.data.rel ⊓ Liu1912.degree.ker ∧
+    ∀ (z : ℤ), ∃ m ∈ B.data.rel, Liu1912.degree m = z
+def Liu1912.Data.relPrime : {S I X : Type} →
+  [inst : AddCommGroup X] → Liu1912.Data S I X → Set (S → S) → Set (S → S) → AddSubgroup (Liu1912.Words S) :=
+fun {S I X} [AddCommGroup X] D moves reflections =>
+  AddSubgroup.closure
+    {m |
+      (∃ w ∈ moves, ∃ r, D.value r = 0 ∧ m = (FreeAbelianGroup.map w) r - r) ∨
+        D.value m = 0 ∧ ∃ s ∈ reflections, ∃ t, m = t - (FreeAbelianGroup.map s) t}
+def Liu1912.Data.rel : {S I X : Type} → [inst : AddCommGroup X] → Liu1912.Data S I X → AddSubgroup (Liu1912.Words S) :=
+fun {S I X} [AddCommGroup X] D => D.value.ker
+def Liu1912.degree : {S : Type} → Liu1912.Words S →+ ℤ :=
+fun {S} => FreeAbelianGroup.lift fun x => 1
+structure Liu1912.Fibres {r n : ℕ} [NeZero n] {k : ℤ} (B : Liu1912.Table n r k) (extra : Fin n → Fin n) (C A Q : Type)
+  [AddCommGroup A] [AddCommGroup Q] : Type
+number of parameters: 11
+fields:
+  Liu1912.Fibres.atPoint : C → Liu1912.Words (Fin n) →+ A
+  Liu1912.Fibres.deg : A →+ ℤ
+  Liu1912.Fibres.psi : A →+ Q
+  Liu1912.Fibres.degree_at : ∀ (c : C) (m : Liu1912.Words (Fin n)), self.deg ((self.atPoint c) m) = Liu1912.degree m
+  Liu1912.Fibres.transport : ∀ (w : Fin n → Fin n),
+      B.Move extra w →
+        ∀ (b : C),
+          ∃ c, ∀ (m : FreeAbelianGroup (Fin n)), (self.atPoint b) ((FreeAbelianGroup.map w) m) = (self.atPoint c) m
+  Liu1912.Fibres.fixed : ∀ (s : Fin n → Fin n),
+      B.Reflection s →
+        ∃ c, ∀ (m : FreeAbelianGroup (Fin n)), (self.atPoint c) ((FreeAbelianGroup.map s) m) = (self.atPoint c) m
+  Liu1912.Fibres.test : ∀ (c : C),
+      (∀ (m : Liu1912.Words (Fin n)), self.psi ((self.atPoint c) m) = 0 ↔ B.data.value m = 0) ∨
+        ∃ s,
+          B.Reflection s ∧
+            (∀ (m : FreeAbelianGroup (Fin n)), (self.atPoint c) ((FreeAbelianGroup.map s) m) = (self.atPoint c) m) ∧
+              ∀ (m : Liu1912.Words (Fin n)),
+                self.psi ((self.atPoint c) m) = 0 ↔ B.data.value m + B.data.value ((FreeAbelianGroup.map s) m) = 0
+constructor:
+  Liu1912.Fibres.mk {r n : ℕ} [NeZero n] {k : ℤ} {B : Liu1912.Table n r k} {extra : Fin n → Fin n} {C A Q : Type}
+    [AddCommGroup A] [AddCommGroup Q] (atPoint : C → Liu1912.Words (Fin n) →+ A) (deg : A →+ ℤ) (psi : A →+ Q)
+    (degree_at : ∀ (c : C) (m : Liu1912.Words (Fin n)), deg ((atPoint c) m) = Liu1912.degree m)
+    (transport :
+      ∀ (w : Fin n → Fin n),
+        B.Move extra w →
+          ∀ (b : C), ∃ c, ∀ (m : FreeAbelianGroup (Fin n)), (atPoint b) ((FreeAbelianGroup.map w) m) = (atPoint c) m)
+    (fixed :
+      ∀ (s : Fin n → Fin n),
+        B.Reflection s →
+          ∃ c, ∀ (m : FreeAbelianGroup (Fin n)), (atPoint c) ((FreeAbelianGroup.map s) m) = (atPoint c) m)
+    (test :
+      ∀ (c : C),
+        (∀ (m : Liu1912.Words (Fin n)), psi ((atPoint c) m) = 0 ↔ B.data.value m = 0) ∨
+          ∃ s,
+            B.Reflection s ∧
+              (∀ (m : FreeAbelianGroup (Fin n)), (atPoint c) ((FreeAbelianGroup.map s) m) = (atPoint c) m) ∧
+                ∀ (m : Liu1912.Words (Fin n)),
+                  psi ((atPoint c) m) = 0 ↔ B.data.value m + B.data.value ((FreeAbelianGroup.map s) m) = 0) :
+    Liu1912.Fibres B extra C A Q
+def Liu1912.Fibres.Result : {r n : ℕ} →
+  [inst : NeZero n] →
+    {k : ℤ} →
+      {B : Liu1912.Table n r k} →
+        {A Q C : Type} →
+          [inst_1 : AddCommGroup A] →
+            [inst_2 : AddCommGroup Q] → {extra : Fin n → Fin n} → Liu1912.Fibres B extra C A Q → Prop :=
+fun {r n} [NeZero n] {k} {B} {A Q C} [AddCommGroup A] [AddCommGroup Q] {extra} P =>
+  (∀ (c : C), (P.atPoint c).range ⊓ P.psi.ker = AddSubgroup.map (P.atPoint c) B.data.rel) ∧
+    P.localSum ⊓ P.deg.ker = P.differences ∧
+      ∀ (c : C) (a : A) (z : ℤ),
+        ∃ m ∈ B.data.rel, P.psi (a + (P.atPoint c) m) = P.psi a ∧ P.deg (a + (P.atPoint c) m) = z
+def Liu1912.Fibres.localSum : {r n : ℕ} →
+  [inst : NeZero n] →
+    {k : ℤ} →
+      {B : Liu1912.Table n r k} →
+        {A Q C : Type} →
+          [inst_1 : AddCommGroup A] →
+            [inst_2 : AddCommGroup Q] → {extra : Fin n → Fin n} → Liu1912.Fibres B extra C A Q → AddSubgroup A :=
+fun {r n} [NeZero n] {k} {B} {A Q C} [AddCommGroup A] [AddCommGroup Q] {extra} P =>
+  AddSubgroup.closure {a | ∃ c, a ∈ (P.atPoint c).range ⊓ P.psi.ker}
+def Liu1912.Fibres.differences : {r n : ℕ} →
+  [inst : NeZero n] →
+    {k : ℤ} →
+      {B : Liu1912.Table n r k} →
+        {A Q C : Type} →
+          [inst_1 : AddCommGroup A] →
+            [inst_2 : AddCommGroup Q] → {extra : Fin n → Fin n} → Liu1912.Fibres B extra C A Q → AddSubgroup A :=
+fun {r n} [NeZero n] {k} {B} {A Q C} [AddCommGroup A] [AddCommGroup Q] {extra} P =>
+  AddSubgroup.closure {a | ∃ c b, ∃ m ∈ B.data.rel, a = (P.atPoint c) m - (P.atPoint b) m}
+Liu1912.degree_of {S : Type} (x : S) : Liu1912.degree (FreeAbelianGroup.of x) = 1
+'Liu1912.degree_of' depends on axioms: [propext, Classical.choice, Quot.sound]
+Liu1912.on_letters {S A : Type} [AddCommGroup A] (f g : Liu1912.Words S →+ A)
+  (h : ∀ (x : S), f (FreeAbelianGroup.of x) = g (FreeAbelianGroup.of x)) (m : Liu1912.Words S) : f m = g m
+'Liu1912.on_letters' depends on axioms: [propext, Classical.choice, Quot.sound]
+Liu1912.degree_map {S : Type} (w : S → S) (m : Liu1912.Words S) :
+  Liu1912.degree ((FreeAbelianGroup.map w) m) = Liu1912.degree m
+'Liu1912.degree_map' depends on axioms: [propext, Classical.choice, Quot.sound]
+Liu1912.Data.value_of {S I X : Type} [AddCommGroup X] (D : Liu1912.Data S I X) (x : S) :
+  D.value (FreeAbelianGroup.of x) = D.wt x
+'Liu1912.Data.value_of' depends on axioms: [propext, Classical.choice, Quot.sound]
+Liu1912.Data.rot_of {S I X : Type} [AddCommGroup X] (D : Liu1912.Data S I X) (x : S) :
+  D.rot (FreeAbelianGroup.of x) = FreeAbelianGroup.of (D.d x)
+'Liu1912.Data.rot_of' depends on axioms: [propext, Classical.choice, Quot.sound]
+Liu1912.Data.edge_of {S I X : Type} [AddCommGroup X] (D : Liu1912.Data S I X) (i : I) :
+  D.edge (FreeAbelianGroup.of i) = FreeAbelianGroup.of (D.base i) - FreeAbelianGroup.of (D.s i (D.base i))
+'Liu1912.Data.edge_of' depends on axioms: [propext, Classical.choice, Quot.sound]
+Liu1912.Data.value_edge {S I X : Type} [AddCommGroup X] (D : Liu1912.Data S I X) (c : Liu1912.Words I) :
+  D.value (D.edge c) = D.root c
+'Liu1912.Data.value_edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+Liu1912.Data.degree_edge {S I X : Type} [AddCommGroup X] (D : Liu1912.Data S I X) (c : Liu1912.Words I) :
+  Liu1912.degree (D.edge c) = 0
+'Liu1912.Data.degree_edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+Liu1912.Data.degree_rot {S I X : Type} [AddCommGroup X] (D : Liu1912.Data S I X) (m : Liu1912.Words S) :
+  Liu1912.degree (D.rot m) = Liu1912.degree m
+'Liu1912.Data.degree_rot' depends on axioms: [propext, Classical.choice, Quot.sound]
+Liu1912.Data.q_zero {S I X : Type} [AddCommGroup X] {D : Liu1912.Data S I X} {M T : Set (S → S)} (m : Liu1912.Words S) :
+  (D.q M T) m = 0 ↔ m ∈ D.auxiliary M T
+'Liu1912.Data.q_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+Liu1912.Data.q_prime {S I X : Type} [AddCommGroup X] {D : Liu1912.Data S I X} {M T : Set (S → S)} {m : Liu1912.Words S}
+  (hm : m ∈ D.relPrime M T) : (D.q M T) m = 0
+'Liu1912.Data.q_prime' depends on axioms: [propext, Classical.choice, Quot.sound]
+Liu1912.Data.q_edge {S I X : Type} [AddCommGroup X] {D : Liu1912.Data S I X} {M T : Set (S → S)} (c : Liu1912.Words I) :
+  (D.q M T) (D.edge c) = 0
+'Liu1912.Data.q_edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+Liu1912.Data.upper {S I X : Type} [AddCommGroup X] {D : Liu1912.Data S I X} {M T : Set (S → S)} (H : D.Actions M T) :
+  D.relPrime M T ≤ D.rel ⊓ Liu1912.degree.ker
+'Liu1912.Data.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+Liu1912.Data.descend {S I X : Type} [AddCommGroup X] {D : Liu1912.Data S I X} {M T : Set (S → S)} (H : D.Actions M T)
+  {m : Liu1912.Words S} (hm : D.value m = 0) (hq : (D.q M T) m = 0) : m ∈ D.relPrime M T
+'Liu1912.Data.descend' depends on axioms: [propext, Classical.choice, Quot.sound]
+Liu1912.Data.simple_eq {S I X : Type} [AddCommGroup X] {D : Liu1912.Data S I X} {M T : Set (S → S)} (H : D.Actions M T)
+  (i : I) (x : S) : (D.q M T) (FreeAbelianGroup.of x) = (D.q M T) (FreeAbelianGroup.of (D.s i x))
+'Liu1912.Data.simple_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+Liu1912.Data.rot_eq {S I X : Type} [AddCommGroup X] {D : Liu1912.Data S I X} {M T : Set (S → S)} (H : D.Actions M T)
+  {m : Liu1912.Words S} (hm : D.value m = 0) : (D.q M T) (D.rot m) = (D.q M T) m
+'Liu1912.Data.rot_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+Liu1912.Data.rot_simple {S I X : Type} [AddCommGroup X] {D : Liu1912.Data S I X} {M T : Set (S → S)} (H : D.Actions M T)
+  (i : I) (x : S) : (D.q M T) (FreeAbelianGroup.of (D.d x)) = (D.q M T) (FreeAbelianGroup.of (D.d (D.s i x)))
+'Liu1912.Data.rot_simple' depends on axioms: [propext, Classical.choice, Quot.sound]
+Liu1912.Data.rot_edge {S I X : Type} [AddCommGroup X] {D : Liu1912.Data S I X} {M T : Set (S → S)} (H : D.Actions M T)
+  (c : Liu1912.Words I) : (D.q M T) (D.rot (D.edge c)) = 0
+'Liu1912.Data.rot_edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+Liu1912.Data.invariant_zero {S I X : Type} [AddCommGroup X] {D : Liu1912.Data S I X} {A : Type} [AddCommGroup A]
+  (f : Liu1912.Words S →+ A) (hs : ∀ (i : I) (x : S), f (FreeAbelianGroup.of x) = f (FreeAbelianGroup.of (D.s i x)))
+  (hd : ∀ (x : S), f (FreeAbelianGroup.of x) = f (FreeAbelianGroup.of (D.d x))) {m : Liu1912.Words S}
+  (hm : Liu1912.degree m = 0) : f m = 0
+'Liu1912.Data.invariant_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+Liu1912.Data.exponent_zero {S I X : Type} [AddCommGroup X] {D : Liu1912.Data S I X} {M T : Set (S → S)}
+  (H : D.Actions M T) (k : ℤ) (hk : ∀ (x : S), k • D.wt x ∈ D.root.range) {m : Liu1912.Words S}
+  (hm : Liu1912.degree m = 0) : k • (D.q M T) m = 0
+'Liu1912.Data.exponent_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+Liu1912.Data.degree_lift {S I X : Type} [AddCommGroup X] {D : Liu1912.Data S I X} {m : Liu1912.Words S}
+  (h : D.value m ∈ D.root.range) : ∃ r ∈ D.rel, Liu1912.degree r = Liu1912.degree m
+'Liu1912.Data.degree_lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+Liu1912.Data.all_degrees {S I X : Type} [AddCommGroup X] {D : Liu1912.Data S I X} {r : Liu1912.Words S} (hr : r ∈ D.rel)
+  (hd : Liu1912.degree r = 1) (n : ℤ) : ∃ m ∈ D.rel, Liu1912.degree m = n
+'Liu1912.Data.all_degrees' depends on axioms: [propext, Classical.choice, Quot.sound]
+Liu1912.Data.e6 {S I X : Type} [AddCommGroup X] {D : Liu1912.Data S I X} {M T : Set (S → S)} (H : D.Actions M T)
+  (period : ∀ (x : S), D.d (D.d x) = x) (exp : ∀ (x : S), 3 • D.wt x ∈ D.root.range)
+  (orbit : D.wt D.a + D.wt (D.d D.a) ∈ D.root.range) :
+  D.relPrime M T = D.rel ⊓ Liu1912.degree.ker ∧ ∀ (n : ℤ), ∃ m ∈ D.rel, Liu1912.degree m = n
+'Liu1912.Data.e6' depends on axioms: [propext, Classical.choice, Quot.sound]
+Liu1912.Data.d4 {S I X : Type} [AddCommGroup X] {D : Liu1912.Data S I X} {M T : Set (S → S)} (H : D.Actions M T)
+  (period : ∀ (x : S), D.d (D.d (D.d x)) = x) (exp : ∀ (x : S), 2 • D.wt x ∈ D.root.range)
+  (orbit : D.wt D.a + D.wt (D.d D.a) + D.wt (D.d (D.d D.a)) ∈ D.root.range) :
+  D.relPrime M T = D.rel ⊓ Liu1912.degree.ker ∧ ∀ (n : ℤ), ∃ m ∈ D.rel, Liu1912.degree m = n
+'Liu1912.Data.d4' depends on axioms: [propext, Classical.choice, Quot.sound]
+Liu1912.axis_coeff {r : ℕ} (k : ℤ) (v : Liu1912.Words (Fin r)) (i : Fin r) :
+  (FreeAbelianGroup.lift (Liu1912.axis k)) v i = k * (FreeAbelianGroup.toFinsupp v) i
+'Liu1912.axis_coeff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Liu1912.axis_independent {r : ℕ} {k : ℤ} (hk : k ≠ 0) : Function.Injective ⇑(FreeAbelianGroup.lift (Liu1912.axis k))
+'Liu1912.axis_independent' depends on axioms: [propext, Classical.choice, Quot.sound]
+Liu1912.axis_range {r : ℕ} (k : ℤ) (v : Fin r → ℤ) : k • v ∈ (FreeAbelianGroup.lift (Liu1912.axis k)).range
+'Liu1912.axis_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+Liu1912.connected_of_descent {r n : ℕ} [NeZero n] (s : Fin r → Fin n → Fin n) (d : Fin n → Fin n)
+  (h : ∀ (x : Fin n), x ≠ 0 → d x < x ∨ ∃ i, s i x < x) : Liu1912.Connected s d 0
+'Liu1912.connected_of_descent' depends on axioms: [propext]
+Liu1912.Table.roots {r n : ℕ} [NeZero n] {k : ℤ} (B : Liu1912.Table n r k) :
+  (fun i => B.wt (B.base i) - B.wt (B.s i (B.base i))) = Liu1912.axis k
+'Liu1912.Table.roots' depends on axioms: [propext, Quot.sound]
+Liu1912.Table.scaled {r n : ℕ} [NeZero n] {k : ℤ} (B : Liu1912.Table n r k) (v : Fin r → ℤ) : k • v ∈ B.data.root.range
+'Liu1912.Table.scaled' depends on axioms: [propext, Classical.choice, Quot.sound]
+Liu1912.Table.diagram_preserves {r n : ℕ} [NeZero n] {k : ℤ} (B : Liu1912.Table n r k) (w : Fin n → Fin n)
+  (p : Fin r → Fin r) (hp : ∀ (j : Fin r), ∃ i, p i = j) (hw : ∀ (x : Fin n) (i : Fin r), B.wt (w x) (p i) = B.wt x i)
+  (m : Liu1912.Words (Fin n)) (hm : B.data.value m = 0) : B.data.value ((FreeAbelianGroup.map w) m) = 0
+'Liu1912.Table.diagram_preserves' depends on axioms: [propext, Classical.choice, Quot.sound]
+Liu1912.Table.simple_preserves {r n : ℕ} [NeZero n] {k : ℤ} (B : Liu1912.Table n r k) (i : Fin r)
+  (m : Liu1912.Words (Fin n)) (hm : B.data.value m = 0) : B.data.value ((FreeAbelianGroup.map (B.s i)) m) = 0
+'Liu1912.Table.simple_preserves' depends on axioms: [propext, Classical.choice, Quot.sound]
+Liu1912.Table.actions {r n : ℕ} [NeZero n] {k : ℤ} (B : Liu1912.Table n r k) (extra : Fin n → Fin n)
+  (he : ∀ (m : Liu1912.Words (Fin n)), B.data.value m = 0 → B.data.value ((FreeAbelianGroup.map extra) m) = 0) :
+  B.data.Actions {w | B.Move extra w} {s | B.Reflection s}
+'Liu1912.Table.actions' depends on axioms: [propext, Classical.choice, Quot.sound]
+Liu1912.Table.cyclic_actions {r n : ℕ} [NeZero n] {k : ℤ} (B : Liu1912.Table n r k) :
+  B.data.Actions {w | B.Move id w} {s | B.Reflection s}
+'Liu1912.Table.cyclic_actions' depends on axioms: [propext, Classical.choice, Quot.sound]
+Liu1912.D4.triality (extra : Fin 24 → Fin 24)
+  (he :
+    ∀ (m : Liu1912.Words (Fin 24)),
+      Liu1912.D4.table.data.value m = 0 → Liu1912.D4.table.data.value ((FreeAbelianGroup.map extra) m) = 0) :
+  Liu1912.D4.table.conclusion extra
+'Liu1912.D4.triality' depends on axioms: [propext, Classical.choice, Quot.sound]
+Liu1912.D4.cyclic : Liu1912.D4.table.conclusion id
+'Liu1912.D4.cyclic' depends on axioms: [propext, Classical.choice, Quot.sound]
+Liu1912.D4.symmetric : Liu1912.D4.table.conclusion Liu1912.D4.swap
+'Liu1912.D4.symmetric' depends on axioms: [propext, Classical.choice, Quot.sound]
+Liu1912.E6.cyclic : Liu1912.E6.table.conclusion id
+'Liu1912.E6.cyclic' depends on axioms: [propext, Classical.choice, Quot.sound]
+Liu1912.Table.coord_row {r n : ℕ} [NeZero n] {k : ℤ} {B : Liu1912.Table n r k} (i : Fin r) (m : Liu1912.Words (Fin n)) :
+  (Liu1912.row (B.adj i) i) (B.data.value m) = (B.coord i) m * k
+'Liu1912.Table.coord_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+Liu1912.Table.reflect_diff {r n : ℕ} [NeZero n] {k : ℤ} {B : Liu1912.Table n r k} (i : Fin r)
+  (m : Liu1912.Words (Fin n)) :
+  B.data.value m - B.data.value ((FreeAbelianGroup.map (B.s i)) m) = (B.coord i) m • Liu1912.axis k i
+'Liu1912.Table.reflect_diff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Liu1912.Table.anti {r n : ℕ} [NeZero n] {k : ℤ} {B : Liu1912.Table n r k} (H : B.LocalData) (i : Fin r)
+  (m : Liu1912.Words (Fin n)) (h : B.data.value m + B.data.value ((FreeAbelianGroup.map (B.s i)) m) = 0) :
+  ∃ z, B.data.value m = z • Liu1912.axis k i
+'Liu1912.Table.anti' depends on axioms: [propext, Classical.choice, Quot.sound]
+Liu1912.Table.correct {r n : ℕ} [NeZero n] {k : ℤ} {B : Liu1912.Table n r k} {A : Type} [AddCommGroup A]
+  (H : B.LocalData) (s : Fin n → Fin n) (hs : B.Reflection s) (f : Liu1912.Words (Fin n) →+ A)
+  (fixed : ∀ (m : FreeAbelianGroup (Fin n)), f ((FreeAbelianGroup.map s) m) = f m) (m : Liu1912.Words (Fin n))
+  (antiInv : B.data.value m + B.data.value ((FreeAbelianGroup.map s) m) = 0) : ∃ t ∈ B.data.rel, f t = f m
+'Liu1912.Table.correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+Liu1912.Fibres.diff_mem {r n : ℕ} [NeZero n] {k : ℤ} {B : Liu1912.Table n r k} {A Q C : Type} [AddCommGroup A]
+  [AddCommGroup Q] {extra : Fin n → Fin n} (P : Liu1912.Fibres B extra C A Q) (c b : C) (m : Liu1912.Words (Fin n))
+  (hm : m ∈ B.data.rel) : (P.atPoint c) m - (P.atPoint b) m ∈ P.differences
+'Liu1912.Fibres.diff_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+Liu1912.Fibres.reflection_preserves {r n : ℕ} [NeZero n] {k : ℤ} {B : Liu1912.Table n r k} (s : Fin n → Fin n)
+  (hs : B.Reflection s) (m : Liu1912.Words (Fin n)) (hm : B.data.value m = 0) :
+  B.data.value ((FreeAbelianGroup.map s) m) = 0
+'Liu1912.Fibres.reflection_preserves' depends on axioms: [propext, Classical.choice, Quot.sound]
+Liu1912.Fibres.rel_zero {r n : ℕ} [NeZero n] {k : ℤ} {B : Liu1912.Table n r k} {A Q C : Type} [AddCommGroup A]
+  [AddCommGroup Q] {extra : Fin n → Fin n} (P : Liu1912.Fibres B extra C A Q) (c : C) {m : Liu1912.Words (Fin n)}
+  (hm : m ∈ B.data.rel) : P.psi ((P.atPoint c) m) = 0
+'Liu1912.Fibres.rel_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+Liu1912.Fibres.local_kernel {r n : ℕ} [NeZero n] {k : ℤ} {B : Liu1912.Table n r k} {A Q C : Type} [AddCommGroup A]
+  [AddCommGroup Q] {extra : Fin n → Fin n} (P : Liu1912.Fibres B extra C A Q) (H : B.LocalData) (c : C) :
+  (P.atPoint c).range ⊓ P.psi.ker = AddSubgroup.map (P.atPoint c) B.data.rel
+'Liu1912.Fibres.local_kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+Liu1912.Fibres.diff_le {r n : ℕ} [NeZero n] {k : ℤ} {B : Liu1912.Table n r k} {A Q C : Type} [AddCommGroup A]
+  [AddCommGroup Q] {extra : Fin n → Fin n} (P : Liu1912.Fibres B extra C A Q) : P.differences ≤ P.localSum ⊓ P.deg.ker
+'Liu1912.Fibres.diff_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+Liu1912.Fibres.collapse {r n : ℕ} [NeZero n] {k : ℤ} {B : Liu1912.Table n r k} {A Q C : Type} [AddCommGroup A]
+  [AddCommGroup Q] {extra : Fin n → Fin n} (P : Liu1912.Fibres B extra C A Q) (H : B.LocalData) (c : C) {a : A}
+  (ha : a ∈ P.localSum) : ∃ m ∈ B.data.rel, a - (P.atPoint c) m ∈ P.differences
+'Liu1912.Fibres.collapse' depends on axioms: [propext, Classical.choice, Quot.sound]
+Liu1912.Fibres.kill_prime {r n : ℕ} [NeZero n] {k : ℤ} {B : Liu1912.Table n r k} {A Q C : Type} [AddCommGroup A]
+  [AddCommGroup Q] {extra : Fin n → Fin n} (P : Liu1912.Fibres B extra C A Q) (c : C) :
+  B.data.relPrime {w | B.Move extra w} {s | B.Reflection s} ≤ AddSubgroup.comap (P.atPoint c) P.differences
+'Liu1912.Fibres.kill_prime' depends on axioms: [propext, Classical.choice, Quot.sound]
+Liu1912.Fibres.compare {r n : ℕ} [NeZero n] {k : ℤ} {B : Liu1912.Table n r k} {A Q C : Type} [AddCommGroup A]
+  [AddCommGroup Q] {extra : Fin n → Fin n} (P : Liu1912.Fibres B extra C A Q) (H : B.LocalData) (L : B.conclusion extra)
+  (c : C) : P.localSum ⊓ P.deg.ker = P.differences
+'Liu1912.Fibres.compare' depends on axioms: [propext, Classical.choice, Quot.sound]
+Liu1912.Fibres.picard {r n : ℕ} [NeZero n] {k : ℤ} {B : Liu1912.Table n r k} {A Q C : Type} [AddCommGroup A]
+  [AddCommGroup Q] {extra : Fin n → Fin n} (P : Liu1912.Fibres B extra C A Q) {Pic : Type} [AddCommGroup Pic]
+  (cl : A →+ Pic) (H : B.LocalData) (L : B.conclusion extra) (c : C) :
+  AddSubgroup.map cl (P.localSum ⊓ P.deg.ker) = AddSubgroup.map cl P.differences
+'Liu1912.Fibres.picard' depends on axioms: [propext, Classical.choice, Quot.sound]
+Liu1912.Fibres.adjust {r n : ℕ} [NeZero n] {k : ℤ} {B : Liu1912.Table n r k} {A Q C : Type} [AddCommGroup A]
+  [AddCommGroup Q] {extra : Fin n → Fin n} (P : Liu1912.Fibres B extra C A Q) (L : B.conclusion extra) (c : C) (a : A)
+  (z : ℤ) : ∃ m ∈ B.data.rel, P.psi (a + (P.atPoint c) m) = P.psi a ∧ P.deg (a + (P.atPoint c) m) = z
+'Liu1912.Fibres.adjust' depends on axioms: [propext, Classical.choice, Quot.sound]
+Liu1912.Fibres.assemble {r n : ℕ} [NeZero n] {k : ℤ} {B : Liu1912.Table n r k} {A Q C : Type} [AddCommGroup A]
+  [AddCommGroup Q] {extra : Fin n → Fin n} (P : Liu1912.Fibres B extra C A Q) [NeZero r] (H : B.LocalData)
+  (L : B.conclusion extra) : P.Result
+'Liu1912.Fibres.assemble' depends on axioms: [propext, Classical.choice, Quot.sound]
+Liu1912.D4.localData : Liu1912.D4.table.LocalData
+'Liu1912.D4.localData' depends on axioms: [propext, Quot.sound]
+Liu1912.E6.localData : Liu1912.E6.table.LocalData
+'Liu1912.E6.localData' depends on axioms: [propext, Quot.sound]
+Liu1912.D4.cyclic_divisors {A Q C : Type} [AddCommGroup A] [AddCommGroup Q]
+  (P : Liu1912.Fibres Liu1912.D4.table id C A Q) : P.Result
+'Liu1912.D4.cyclic_divisors' depends on axioms: [propext, Classical.choice, Quot.sound]
+Liu1912.D4.symmetric_divisors {A Q C : Type} [AddCommGroup A] [AddCommGroup Q]
+  (P : Liu1912.Fibres Liu1912.D4.table Liu1912.D4.swap C A Q) : P.Result
+'Liu1912.D4.symmetric_divisors' depends on axioms: [propext, Classical.choice, Quot.sound]
+Liu1912.E6.cyclic_divisors {A Q C : Type} [AddCommGroup A] [AddCommGroup Q]
+  (P : Liu1912.Fibres Liu1912.E6.table id C A Q) : P.Result
+'Liu1912.E6.cyclic_divisors' depends on axioms: [propext, Classical.choice, Quot.sound]
+structure Liu1912.Disc (U : Type) [AddCommGroup U] : Type
+number of parameters: 2
+fields:
+  Liu1912.Disc.sigma : U →+ U
+  Liu1912.Disc.square : Function.Involutive ⇑self.sigma
+  Liu1912.Disc.ord : U →+ ℤ
+  Liu1912.Disc.invariant : ∀ (a : U), self.ord (self.sigma a) = self.ord a
+  Liu1912.Disc.u : U
+  Liu1912.Disc.uniformizer : self.ord self.u = 1
+constructor:
+  Liu1912.Disc.mk {U : Type} [AddCommGroup U] (sigma : U →+ U) (square : Function.Involutive ⇑sigma) (ord : U →+ ℤ)
+    (invariant : ∀ (a : U), ord (sigma a) = ord a) (u : U) (uniformizer : ord u = 1) : Liu1912.Disc U
+structure Liu1912.Branch {n r : ℕ} [NeZero n] {k : ℤ} (B : Liu1912.Table n r k) : Type
+number of parameters: 5
+fields:
+  Liu1912.Branch.localData : B.LocalData
+  Liu1912.Branch.s : Fin n → Fin n
+  Liu1912.Branch.reflection : B.Reflection self.s
+constructor:
+  Liu1912.Branch.mk {n r : ℕ} [NeZero n] {k : ℤ} {B : Liu1912.Table n r k} (localData : B.LocalData) (s : Fin n → Fin n)
+    (reflection : B.Reflection s) : Liu1912.Branch B
+def Liu1912.Branch.orbit : {n r : ℕ} →
+  [inst : NeZero n] → {k : ℤ} → {B : Liu1912.Table n r k} → Liu1912.Branch B → Setoid (Fin n) :=
+fun {n r} [NeZero n] {k} {B} b => { r := fun x y => x = y ∨ x = b.s y, iseqv := ⋯ }
+def Liu1912.Branch.push : {n r : ℕ} →
+  [inst : NeZero n] → {k : ℤ} → {B : Liu1912.Table n r k} → (b : Liu1912.Branch B) → Liu1912.Words (Fin n) →+ b.Div :=
+fun {n r} [NeZero n] {k} {B} b => FreeAbelianGroup.map b.proj
+def Liu1912.Branch.characters : {n r : ℕ} →
+  [inst : NeZero n] → {k : ℤ} → Liu1912.Table n r k → AddSubgroup (Liu1912.Words (Fin n) →+ ℤ) :=
+fun {n r} [NeZero n] {k} B =>
+  { carrier := {χ | ∀ (m : Liu1912.Words (Fin n)), B.data.value m = 0 → χ m = 0}, add_mem' := ⋯, zero_mem' := ⋯,
+    neg_mem' := ⋯ }
+def Liu1912.Branch.act : {n r : ℕ} →
+  [inst : NeZero n] →
+    {k : ℤ} →
+      {B : Liu1912.Table n r k} → Liu1912.Branch B → ↥(Liu1912.Branch.characters B) → ↥(Liu1912.Branch.characters B) :=
+fun {n r} [NeZero n] {k} {B} b χ => ⟨(↑χ).comp (FreeAbelianGroup.map b.s), ⋯⟩
+def Liu1912.Branch.torus : {n r : ℕ} →
+  [inst : NeZero n] →
+    {k : ℤ} →
+      {B : Liu1912.Table n r k} →
+        {U : Type} →
+          [inst_1 : AddCommGroup U] →
+            Liu1912.Branch B → Liu1912.Disc U → AddSubgroup (↥(Liu1912.Branch.characters B) →+ U) :=
+fun {n r} [NeZero n] {k} {B} {U} [AddCommGroup U] b D =>
+  { carrier := {a | ∀ (χ : ↥(Liu1912.Branch.characters B)), a (b.act χ) = D.sigma (a χ)}, add_mem' := ⋯, zero_mem' := ⋯,
+    neg_mem' := ⋯ }
+def Liu1912.Branch.orders : {n r : ℕ} →
+  [inst : NeZero n] →
+    {k : ℤ} →
+      {B : Liu1912.Table n r k} →
+        {U : Type} →
+          [inst_1 : AddCommGroup U] →
+            (b : Liu1912.Branch B) → (D : Liu1912.Disc U) → ↥(b.torus D) →+ ↥(Liu1912.Branch.characters B) → ℤ :=
+fun {n r} [NeZero n] {k} {B} {U} [AddCommGroup U] b D => AddMonoidHom.mk' (fun a χ => D.ord (↑a χ)) ⋯
+@[reducible] def Liu1912.Branch.Q : {n r : ℕ} →
+  [inst : NeZero n] →
+    {k : ℤ} →
+      {B : Liu1912.Table n r k} → {U : Type} → [inst_1 : AddCommGroup U] → Liu1912.Branch B → Liu1912.Disc U → Type :=
+fun {n r} [NeZero n] {k} {B} {U} [AddCommGroup U] b D => ↥(b.torus D) ⧸ (b.orders D).ker
+def Liu1912.Branch.reduce : {n r : ℕ} →
+  [inst : NeZero n] →
+    {k : ℤ} →
+      {B : Liu1912.Table n r k} →
+        {U : Type} →
+          [inst_1 : AddCommGroup U] → (b : Liu1912.Branch B) → (D : Liu1912.Disc U) → ↥(b.torus D) →+ b.Q D :=
+fun {n r} [NeZero n] {k} {B} {U} [AddCommGroup U] b D => QuotientAddGroup.mk' (b.orders D).ker
+def Liu1912.Branch.product : {n r : ℕ} →
+  [inst : NeZero n] →
+    {k : ℤ} →
+      {B : Liu1912.Table n r k} →
+        {U : Type} →
+          [inst_1 : AddCommGroup U] →
+            (b : Liu1912.Branch B) →
+              (D : Liu1912.Disc U) → (f : Fin n → U) → (∀ (j : Fin n), f (b.s j) = D.sigma (f j)) → ↥(b.torus D) :=
+fun {n r} [NeZero n] {k} {B} {U} [AddCommGroup U] b D f hf =>
+  let a := AddMonoidHom.mk' (fun χ => ∑ j, ↑χ (FreeAbelianGroup.of j) • f j) ⋯;
+  ⟨a, ⋯⟩
+def Liu1912.Branch.param : {n r : ℕ} →
+  [inst : NeZero n] →
+    {k : ℤ} →
+      {B : Liu1912.Table n r k} →
+        {U : Type} → [inst_1 : AddCommGroup U] → Liu1912.Branch B → Liu1912.Disc U → Fin n → Fin n → U :=
+fun {n r} [NeZero n] {k} {B} {U} [AddCommGroup U] b D x j =>
+  (if j = x then D.u else 0) + if j = b.s x then D.sigma D.u else 0
+def Liu1912.Branch.psi : {n r : ℕ} →
+  [inst : NeZero n] →
+    {k : ℤ} →
+      {B : Liu1912.Table n r k} →
+        {U : Type} → [inst_1 : AddCommGroup U] → (b : Liu1912.Branch B) → (D : Liu1912.Disc U) → b.Div →+ b.Q D :=
+fun {n r} [NeZero n] {k} {B} {U} [AddCommGroup U] b D =>
+  FreeAbelianGroup.lift (Quotient.lift (fun x => (b.reduce D) (b.image D x)) ⋯)
+def Liu1912.Branch.pullOrder : {n r : ℕ} →
+  [inst : NeZero n] → {k : ℤ} → {B : Liu1912.Table n r k} → (b : Liu1912.Branch B) → b.Div → Fin n → ℤ :=
+fun {n r} [NeZero n] {k} {B} b d j => (if b.s j = j then 2 else 1) * (FreeAbelianGroup.toFinsupp d) (b.proj j)
+def Liu1912.Quadratic.twist : Liu1912.Quadratic.L → Liu1912.Quadratic.L :=
+fun f => { coeff := fun j => (-1) ^ j * f.coeff j, isPWO_support' := ⋯ }
+def Liu1912.Quadratic.disc : Liu1912.Disc Liu1912.Quadratic.U :=
+{ sigma := Liu1912.Quadratic.sigma, square := Liu1912.Quadratic.disc._proof_1, ord := Liu1912.Quadratic.ord,
+  invariant := Liu1912.Quadratic.disc._proof_2, u := Liu1912.Quadratic.u,
+  uniformizer := Liu1912.Quadratic.disc._proof_3 }
+Liu1912.Branch.inv {n r : ℕ} [NeZero n] {k : ℤ} {B : Liu1912.Table n r k} (b : Liu1912.Branch B) :
+  Function.Involutive b.s
+'Liu1912.Branch.inv' depends on axioms: [propext, Quot.sound]
+Liu1912.Branch.proj_eq {n r : ℕ} [NeZero n] {k : ℤ} {B : Liu1912.Table n r k} (b : Liu1912.Branch B) (x y : Fin n) :
+  b.proj x = b.proj y ↔ x = y ∨ x = b.s y
+'Liu1912.Branch.proj_eq' depends on axioms: [propext, Quot.sound]
+Liu1912.Branch.onto {n r : ℕ} [NeZero n] {k : ℤ} {B : Liu1912.Table n r k} (b : Liu1912.Branch B) :
+  Function.Surjective ⇑b.push
+'Liu1912.Branch.onto' depends on axioms: [propext, Classical.choice, Quot.sound]
+Liu1912.Branch.degree_push {n r : ℕ} [NeZero n] {k : ℤ} {B : Liu1912.Table n r k} (b : Liu1912.Branch B)
+  (m : Liu1912.Words (Fin n)) : Liu1912.degree (b.push m) = Liu1912.degree m
+'Liu1912.Branch.degree_push' depends on axioms: [propext, Classical.choice, Quot.sound]
+Liu1912.Branch.fixed {n r : ℕ} [NeZero n] {k : ℤ} {B : Liu1912.Table n r k} (b : Liu1912.Branch B)
+  (m : Liu1912.Words (Fin n)) : b.push ((FreeAbelianGroup.map b.s) m) = b.push m
+'Liu1912.Branch.fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+Liu1912.Branch.separate {n r : ℕ} [NeZero n] {k : ℤ} {B : Liu1912.Table n r k} (m : Liu1912.Words (Fin n)) :
+  (∀ (χ : ↥(Liu1912.Branch.characters B)), ↑χ m = 0) ↔ B.data.value m = 0
+'Liu1912.Branch.separate' depends on axioms: [propext, Classical.choice, Quot.sound]
+Liu1912.Branch.reduce_eq {n r : ℕ} [NeZero n] {k : ℤ} {B : Liu1912.Table n r k} {U : Type} [AddCommGroup U]
+  (b : Liu1912.Branch B) (D : Liu1912.Disc U) (a d : ↥(b.torus D)) :
+  (b.reduce D) a = (b.reduce D) d ↔ (b.orders D) a = (b.orders D) d
+'Liu1912.Branch.reduce_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+Liu1912.Branch.product_order {n r : ℕ} [NeZero n] {k : ℤ} {B : Liu1912.Table n r k} {U : Type} [AddCommGroup U]
+  (b : Liu1912.Branch B) (D : Liu1912.Disc U) (f : Fin n → U) (hf : ∀ (j : Fin n), f (b.s j) = D.sigma (f j))
+  (χ : ↥(Liu1912.Branch.characters B)) :
+  (b.orders D) (b.product D f hf) χ = ∑ j, ↑χ (FreeAbelianGroup.of j) • D.ord (f j)
+'Liu1912.Branch.product_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+Liu1912.Branch.equivariant {n r : ℕ} [NeZero n] {k : ℤ} {B : Liu1912.Table n r k} {U : Type} [AddCommGroup U]
+  (b : Liu1912.Branch B) (D : Liu1912.Disc U) (x j : Fin n) : b.param D x (b.s j) = D.sigma (b.param D x j)
+'Liu1912.Branch.equivariant' depends on axioms: [propext, Quot.sound]
+Liu1912.Branch.off {n r : ℕ} [NeZero n] {k : ℤ} {B : Liu1912.Table n r k} {U : Type} [AddCommGroup U]
+  (b : Liu1912.Branch B) (D : Liu1912.Disc U) (x j : Fin n) (h : b.proj j ≠ b.proj x) : b.param D x j = 0
+'Liu1912.Branch.off' depends on axioms: [propext, Quot.sound]
+Liu1912.Branch.singleton {n r : ℕ} [NeZero n] {k : ℤ} {B : Liu1912.Table n r k} {U : Type} [AddCommGroup U]
+  (b : Liu1912.Branch B) (D : Liu1912.Disc U) (x : Fin n) (hx : b.s x = x) : D.ord (b.param D x x) = 2
+'Liu1912.Branch.singleton' depends on axioms: [propext, Quot.sound]
+Liu1912.Branch.pair {n r : ℕ} [NeZero n] {k : ℤ} {B : Liu1912.Table n r k} {U : Type} [AddCommGroup U]
+  (b : Liu1912.Branch B) (D : Liu1912.Disc U) (x : Fin n) (hx : b.s x ≠ x) :
+  D.ord (b.param D x x) = 1 ∧ D.ord (b.param D x (b.s x)) = 1
+'Liu1912.Branch.pair' depends on axioms: [propext, Quot.sound]
+Liu1912.Branch.image_order {n r : ℕ} [NeZero n] {k : ℤ} {B : Liu1912.Table n r k} {U : Type} [AddCommGroup U]
+  (b : Liu1912.Branch B) (D : Liu1912.Disc U) (x : Fin n) (χ : ↥(Liu1912.Branch.characters B)) :
+  (b.orders D) (b.image D x) χ = ↑χ (FreeAbelianGroup.of x) + ↑χ (FreeAbelianGroup.of (b.s x))
+'Liu1912.Branch.image_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+Liu1912.Branch.independent {n r : ℕ} [NeZero n] {k : ℤ} {B : Liu1912.Table n r k} {U : Type} [AddCommGroup U]
+  (b : Liu1912.Branch B) (D : Liu1912.Disc U) (x : Fin n) (f : Fin n → U)
+  (hf : ∀ (j : Fin n), f (b.s j) = D.sigma (f j)) (ho : ∀ (j : Fin n), D.ord (f j) = D.ord (b.param D x j)) :
+  (b.reduce D) (b.product D f hf) = (b.reduce D) (b.image D x)
+'Liu1912.Branch.independent' depends on axioms: [propext, Classical.choice, Quot.sound]
+Liu1912.Branch.units {n r : ℕ} [NeZero n] {k : ℤ} {B : Liu1912.Table n r k} {U : Type} [AddCommGroup U]
+  (b : Liu1912.Branch B) (D : Liu1912.Disc U) (f : Fin n → U) (hf : ∀ (j : Fin n), f (b.s j) = D.sigma (f j))
+  (ho : ∀ (j : Fin n), D.ord (f j) = 0) : (b.reduce D) (b.product D f hf) = 0
+'Liu1912.Branch.units' depends on axioms: [propext, Classical.choice, Quot.sound]
+Liu1912.Branch.psi_push {n r : ℕ} [NeZero n] {k : ℤ} {B : Liu1912.Table n r k} {U : Type} [AddCommGroup U]
+  (b : Liu1912.Branch B) (D : Liu1912.Disc U) (m : Liu1912.Words (Fin n)) :
+  (b.psi D) (b.push m) = (b.reduce D) ((b.representative D) m)
+'Liu1912.Branch.psi_push' depends on axioms: [propext, Classical.choice, Quot.sound]
+Liu1912.Branch.valuation {n r : ℕ} [NeZero n] {k : ℤ} {B : Liu1912.Table n r k} {U : Type} [AddCommGroup U]
+  (b : Liu1912.Branch B) (D : Liu1912.Disc U) (m : Liu1912.Words (Fin n)) (χ : ↥(Liu1912.Branch.characters B)) :
+  (b.orders D) ((b.representative D) m) χ = ↑χ (m + (FreeAbelianGroup.map b.s) m)
+'Liu1912.Branch.valuation' depends on axioms: [propext, Classical.choice, Quot.sound]
+Liu1912.Branch.test {n r : ℕ} [NeZero n] {k : ℤ} {B : Liu1912.Table n r k} {U : Type} [AddCommGroup U]
+  (b : Liu1912.Branch B) (D : Liu1912.Disc U) (m : Liu1912.Words (Fin n)) :
+  (b.psi D) (b.push m) = 0 ↔ B.data.value m + B.data.value ((FreeAbelianGroup.map b.s) m) = 0
+'Liu1912.Branch.test' depends on axioms: [propext, Classical.choice, Quot.sound]
+Liu1912.Branch.kernel {n r : ℕ} [NeZero n] {k : ℤ} {B : Liu1912.Table n r k} {U : Type} [AddCommGroup U]
+  (b : Liu1912.Branch B) (D : Liu1912.Disc U) : (b.psi D).ker = AddSubgroup.map b.push B.data.rel
+'Liu1912.Branch.kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+Liu1912.Branch.param_order {n r : ℕ} [NeZero n] {k : ℤ} {B : Liu1912.Table n r k} {U : Type} [AddCommGroup U]
+  (b : Liu1912.Branch B) (D : Liu1912.Disc U) (x j : Fin n) :
+  D.ord (b.param D x j) = b.pullOrder (FreeAbelianGroup.of (b.proj x)) j
+'Liu1912.Branch.param_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+Liu1912.Branch.series_equivariant {n r : ℕ} [NeZero n] {k : ℤ} {B : Liu1912.Table n r k} {U : Type} [AddCommGroup U]
+  (b : Liu1912.Branch B) (D : Liu1912.Disc U) (m : Liu1912.Words (Fin n)) (j : Fin n) :
+  (b.series D) m (b.s j) = D.sigma ((b.series D) m j)
+'Liu1912.Branch.series_equivariant' depends on axioms: [propext, Classical.choice, Quot.sound]
+Liu1912.Branch.series_order {n r : ℕ} [NeZero n] {k : ℤ} {B : Liu1912.Table n r k} {U : Type} [AddCommGroup U]
+  (b : Liu1912.Branch B) (D : Liu1912.Disc U) (m : Liu1912.Words (Fin n)) (j : Fin n) :
+  D.ord ((b.series D) m j) = b.pullOrder (b.push m) j
+'Liu1912.Branch.series_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+Liu1912.Branch.series_product {n r : ℕ} [NeZero n] {k : ℤ} {B : Liu1912.Table n r k} {U : Type} [AddCommGroup U]
+  (b : Liu1912.Branch B) (D : Liu1912.Disc U) (m : Liu1912.Words (Fin n)) :
+  b.product D ((b.series D) m) ⋯ = (b.representative D) m
+'Liu1912.Branch.series_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+Liu1912.Branch.realize {n r : ℕ} [NeZero n] {k : ℤ} {B : Liu1912.Table n r k} {U : Type} [AddCommGroup U]
+  (b : Liu1912.Branch B) (D : Liu1912.Disc U) (d : b.Div) :
+  ∃ f, (∀ (j : Fin n), f (b.s j) = D.sigma (f j)) ∧ ∀ (j : Fin n), D.ord (f j) = b.pullOrder d j
+'Liu1912.Branch.realize' depends on axioms: [propext, Classical.choice, Quot.sound]
+Liu1912.Branch.descent {n r : ℕ} [NeZero n] {k : ℤ} {B : Liu1912.Table n r k} {U : Type} [AddCommGroup U]
+  (b : Liu1912.Branch B) (D : Liu1912.Disc U) (d : b.Div) (f : Fin n → U)
+  (hf : ∀ (j : Fin n), f (b.s j) = D.sigma (f j)) (ho : ∀ (j : Fin n), D.ord (f j) = b.pullOrder d j) :
+  (b.reduce D) (b.product D f hf) = (b.psi D) d
+'Liu1912.Branch.descent' depends on axioms: [propext, Classical.choice, Quot.sound]
+Liu1912.Branch.global_test {n r : ℕ} [NeZero n] {k : ℤ} {B : Liu1912.Table n r k} {U : Type} [AddCommGroup U]
+  (b : Liu1912.Branch B) (D : Liu1912.Disc U) {A G : Type} [AddCommGroup A] [AddCommGroup G] (i : b.Div →+ A)
+  (j : b.Q D →+ G) (hj : Function.Injective ⇑j) (g : A →+ G) (square : ∀ (d : b.Div), g (i d) = j ((b.psi D) d)) :
+  have f := i.comp b.push;
+  ∃ s,
+    B.Reflection s ∧
+      (∀ (m : FreeAbelianGroup (Fin n)), f ((FreeAbelianGroup.map s) m) = f m) ∧
+        ∀ (m : Liu1912.Words (Fin n)), g (f m) = 0 ↔ B.data.value m + B.data.value ((FreeAbelianGroup.map s) m) = 0
+'Liu1912.Branch.global_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+Liu1912.Quadratic.twist_coeff (f : Liu1912.Quadratic.L) (j : ℤ) :
+  (Liu1912.Quadratic.twist f).coeff j = (-1) ^ j * f.coeff j
+'Liu1912.Quadratic.twist_coeff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Liu1912.Quadratic.support_twist (f : Liu1912.Quadratic.L) :
+  HahnSeries.support (Liu1912.Quadratic.twist f) = HahnSeries.support f
+'Liu1912.Quadratic.support_twist' depends on axioms: [propext, Classical.choice, Quot.sound]
+Liu1912.Quadratic.twist_mul (f g : Liu1912.Quadratic.L) :
+  Liu1912.Quadratic.twist (f * g) = Liu1912.Quadratic.twist f * Liu1912.Quadratic.twist g
+'Liu1912.Quadratic.twist_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+Liu1912.Quadratic.twist_twice (f : Liu1912.Quadratic.L) : Liu1912.Quadratic.twist (Liu1912.Quadratic.twist f) = f
+'Liu1912.Quadratic.twist_twice' depends on axioms: [propext, Classical.choice, Quot.sound]
+Liu1912.Quadratic.twist_ne {f : Liu1912.Quadratic.L} (hf : f ≠ 0) : Liu1912.Quadratic.twist f ≠ 0
+'Liu1912.Quadratic.twist_ne' depends on axioms: [propext, Classical.choice, Quot.sound]
+Liu1912.Quadratic.order_twist {f : Liu1912.Quadratic.L} (hf : f ≠ 0) :
+  HahnSeries.order (Liu1912.Quadratic.twist f) = HahnSeries.order f
+'Liu1912.Quadratic.order_twist' depends on axioms: [propext, Classical.choice, Quot.sound]
+Liu1912.Quadratic.sigma_u :
+  ↑(Additive.toMul (Liu1912.Quadratic.sigma Liu1912.Quadratic.u)) = -↑(Additive.toMul Liu1912.Quadratic.u)
+'Liu1912.Quadratic.sigma_u' depends on axioms: [propext, Classical.choice, Quot.sound]
+Liu1912.Quadratic.norm_u :
+  ↑(Additive.toMul (Liu1912.Quadratic.u + Liu1912.Quadratic.sigma Liu1912.Quadratic.u)) =
+    -↑(Additive.toMul Liu1912.Quadratic.u) ^ 2
+'Liu1912.Quadratic.norm_u' depends on axioms: [propext, Classical.choice, Quot.sound]
+Liu1912.Quadratic.even_fixed (a : Liu1912.Quadratic.U) (ha : Liu1912.Quadratic.sigma a = a) :
+  Even (Liu1912.Quadratic.ord a)
+'Liu1912.Quadratic.even_fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+Liu1912.Quadratic.norm_minimal :
+  Liu1912.Quadratic.sigma (Liu1912.Quadratic.u + Liu1912.Quadratic.sigma Liu1912.Quadratic.u) =
+      Liu1912.Quadratic.u + Liu1912.Quadratic.sigma Liu1912.Quadratic.u ∧
+    Liu1912.Quadratic.ord (Liu1912.Quadratic.u + Liu1912.Quadratic.sigma Liu1912.Quadratic.u) = 2 ∧
+      ∀ (a : Liu1912.Quadratic.U),
+        Liu1912.Quadratic.sigma a = a → 0 < Liu1912.Quadratic.ord a → 2 ≤ Liu1912.Quadratic.ord a
+'Liu1912.Quadratic.norm_minimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+Liu1912.Quadratic.divisor {n r : ℕ} [NeZero n] {k : ℤ} {B : Liu1912.Table n r k} (b : Liu1912.Branch B)
+  (f : Fin n → Liu1912.Quadratic.U) (hf : ∀ (j : Fin n), f (b.s j) = Liu1912.Quadratic.sigma (f j)) :
+  ∃! d,
+    (∀ (j : Fin n), Liu1912.Quadratic.ord (f j) = b.pullOrder d j) ∧
+      (b.reduce Liu1912.Quadratic.disc) (b.product Liu1912.Quadratic.disc f hf) = (b.psi Liu1912.Quadratic.disc) d
+'Liu1912.Quadratic.divisor' depends on axioms: [propext, Classical.choice, Quot.sound]
+Liu1912.D4.ramified (s : Fin 24 → Fin 24) (hs : Liu1912.D4.table.Reflection s) :
+  have b := { localData := Liu1912.D4.localData, s := s, reflection := hs };
+  (b.psi Liu1912.Quadratic.disc).ker = AddSubgroup.map b.push Liu1912.D4.table.data.rel
+'Liu1912.D4.ramified' depends on axioms: [propext, Classical.choice, Quot.sound]
+Liu1912.E6.ramified (s : Fin 54 → Fin 54) (hs : Liu1912.E6.table.Reflection s) :
+  have b := { localData := Liu1912.E6.localData, s := s, reflection := hs };
+  (b.psi Liu1912.Quadratic.disc).ker = AddSubgroup.map b.push Liu1912.E6.table.data.rel
+'Liu1912.E6.ramified' depends on axioms: [propext, Classical.choice, Quot.sound]
+structure Liu1912.Frame {n r : ℕ} [NeZero n] {k : ℤ} (B : Liu1912.Table n r k) (s : Fin n → Fin n) : Type
+number of parameters: 6
+fields:
+  Liu1912.Frame.e : Fin r → Fin n
+  Liu1912.Frame.d : Fin r → ↥(Liu1912.Branch.characters B)
+  Liu1912.Frame.t : Fin r → Fin r
+  Liu1912.Frame.invol : Function.Involutive self.t
+  Liu1912.Frame.perm : ∀ (i : Fin r), s (self.e i) = self.e (self.t i)
+  Liu1912.Frame.dual : ∀ (i j : Fin r), (Liu1912.evaluate (self.e j)) (self.d i) = if i = j then 1 else 0
+  Liu1912.Frame.separate : ∀ (χ η : ↥(Liu1912.Branch.characters B)),
+      (∀ (i : Fin r), (Liu1912.evaluate (self.e i)) χ = (Liu1912.evaluate (self.e i)) η) → χ = η
+constructor:
+  Liu1912.Frame.mk {n r : ℕ} [NeZero n] {k : ℤ} {B : Liu1912.Table n r k} {s : Fin n → Fin n} (e : Fin r → Fin n)
+    (d : Fin r → ↥(Liu1912.Branch.characters B)) (t : Fin r → Fin r) (invol : Function.Involutive t)
+    (perm : ∀ (i : Fin r), s (e i) = e (t i))
+    (dual : ∀ (i j : Fin r), (Liu1912.evaluate (e j)) (d i) = if i = j then 1 else 0)
+    (separate :
+      ∀ (χ η : ↥(Liu1912.Branch.characters B)),
+        (∀ (i : Fin r), (Liu1912.evaluate (e i)) χ = (Liu1912.evaluate (e i)) η) → χ = η) :
+    Liu1912.Frame B s
+def Liu1912.Frame.project : {n r : ℕ} →
+  [inst : NeZero n] →
+    {k : ℤ} →
+      {B : Liu1912.Table n r k} → {s : Fin n → Fin n} → Liu1912.Frame B s → Fin n → ↥(Liu1912.Branch.characters B) :=
+fun {n r} [NeZero n] {k} {B} {s} F x => ∑ i, if F.e i = x then F.d i else 0
+def Liu1912.Frame.sectionMap : {n r : ℕ} →
+  [inst : NeZero n] →
+    {k : ℤ} →
+      {B : Liu1912.Table n r k} →
+        {U : Type} →
+          [inst_1 : AddCommGroup U] →
+            (b : Liu1912.Branch B) → (D : Liu1912.Disc U) → Liu1912.Frame B b.s → ↥(b.torus D) →+ Fin n → U :=
+fun {n r} [NeZero n] {k} {B} {U} [AddCommGroup U] b D F => AddMonoidHom.mk' (fun a x => ↑a (F.project x)) ⋯
+@[reducible] def Liu1912.Quadratic.K : Type :=
+↥Liu1912.Quadratic.baseChange.fieldRange
+structure Liu1912.Quadratic.Chart {M : Type} [AddCommGroup M] (A : Type) [CommRing A] [Algebra Liu1912.Quadratic.K A]
+  (s : M → M) : Type
+number of parameters: 6
+fields:
+  Liu1912.Quadratic.Chart.split : AddMonoidAlgebra Liu1912.Quadratic.L M ≃ₐ[Liu1912.Quadratic.L]
+      Liu1912.Quadratic.Split A
+  Liu1912.Quadratic.Chart.action : ∀ (x : M),
+      (Liu1912.Quadratic.tau A) (self.split (Liu1912.Quadratic.mon M x)) = self.split (Liu1912.Quadratic.mon M (s x))
+constructor:
+  Liu1912.Quadratic.Chart.mk {M : Type} [AddCommGroup M] {A : Type} [CommRing A] [Algebra Liu1912.Quadratic.K A]
+    {s : M → M} (split : AddMonoidAlgebra Liu1912.Quadratic.L M ≃ₐ[Liu1912.Quadratic.L] Liu1912.Quadratic.Split A)
+    (action :
+      ∀ (x : M),
+        (Liu1912.Quadratic.tau A) (split (Liu1912.Quadratic.mon M x)) = split (Liu1912.Quadratic.mon M (s x))) :
+    Liu1912.Quadratic.Chart A s
+def Liu1912.Quadratic.Chart.rational : {A : Type} →
+  [inst : CommRing A] →
+    [inst_1 : Algebra Liu1912.Quadratic.K A] →
+      {M : Type} →
+        [inst_2 : AddCommGroup M] →
+          {s : M → M} →
+            Liu1912.Quadratic.Chart A s →
+              (A →ₐ[Liu1912.Quadratic.K] Liu1912.Quadratic.K) ≃
+                { a // ∀ (x : M), a (s x) = Liu1912.Quadratic.sigma (a x) } :=
+fun {A} [CommRing A] [Algebra Liu1912.Quadratic.K A] {M} [AddCommGroup M] {s} C =>
+  { toFun := fun p => ⟨C.eval (Liu1912.Quadratic.extend p), ⋯⟩,
+    invFun := fun a => Liu1912.Quadratic.restrict (C.point ↑a) ⋯, left_inv := ⋯, right_inv := ⋯ }
+structure Liu1912.AffineTorus {n r : ℕ} [NeZero n] {k : ℤ} {B : Liu1912.Table n r k} (b : Liu1912.Branch B) (A : Type)
+  [CommRing A] [Algebra Liu1912.Quadratic.K A] (P : Type) [AddCommGroup P] : Type
+number of parameters: 11
+fields:
+  Liu1912.AffineTorus.chart : Liu1912.Quadratic.Chart A b.act
+  Liu1912.AffineTorus.points : P ≃ (A →ₐ[Liu1912.Quadratic.K] Liu1912.Quadratic.K)
+  Liu1912.AffineTorus.character : ∀ (p q : P) (χ : ↥(Liu1912.Branch.characters B)),
+      (Liu1912.Quadratic.extend (self.points (p + q)))
+          (self.chart.split (Liu1912.Quadratic.mon (↥(Liu1912.Branch.characters B)) χ)) =
+        (Liu1912.Quadratic.extend (self.points p))
+            (self.chart.split (Liu1912.Quadratic.mon (↥(Liu1912.Branch.characters B)) χ)) *
+          (Liu1912.Quadratic.extend (self.points q))
+            (self.chart.split (Liu1912.Quadratic.mon (↥(Liu1912.Branch.characters B)) χ))
+constructor:
+  Liu1912.AffineTorus.mk {n r : ℕ} [NeZero n] {k : ℤ} {B : Liu1912.Table n r k} {b : Liu1912.Branch B} {A : Type}
+    [CommRing A] [Algebra Liu1912.Quadratic.K A] {P : Type} [AddCommGroup P] (chart : Liu1912.Quadratic.Chart A b.act)
+    (points : P ≃ (A →ₐ[Liu1912.Quadratic.K] Liu1912.Quadratic.K))
+    (character :
+      ∀ (p q : P) (χ : ↥(Liu1912.Branch.characters B)),
+        (Liu1912.Quadratic.extend (points (p + q)))
+            (chart.split (Liu1912.Quadratic.mon (↥(Liu1912.Branch.characters B)) χ)) =
+          (Liu1912.Quadratic.extend (points p))
+              (chart.split (Liu1912.Quadratic.mon (↥(Liu1912.Branch.characters B)) χ)) *
+            (Liu1912.Quadratic.extend (points q))
+              (chart.split (Liu1912.Quadratic.mon (↥(Liu1912.Branch.characters B)) χ))) :
+    Liu1912.AffineTorus b A P
+def Liu1912.AffineTorus.integral : {n r : ℕ} →
+  [inst : NeZero n] →
+    {k : ℤ} →
+      {B : Liu1912.Table n r k} →
+        {b : Liu1912.Branch B} →
+          {A : Type} →
+            [inst_1 : CommRing A] →
+              [inst_2 : Algebra Liu1912.Quadratic.K A] →
+                {P : Type} → [inst_3 : AddCommGroup P] → Liu1912.AffineTorus b A P → AddSubgroup P :=
+fun {n r} [NeZero n] {k} {B} {b} {A} [CommRing A] [Algebra Liu1912.Quadratic.K A] {P} [AddCommGroup P] T =>
+  {
+    carrier :=
+      {p |
+        ∀ (χ : ↥(Liu1912.Branch.characters B)),
+          HahnSeries.order
+              ((Liu1912.Quadratic.extend (T.points p))
+                (T.chart.split (Liu1912.Quadratic.mon (↥(Liu1912.Branch.characters B)) χ))) =
+            0},
+    add_mem' := ⋯, zero_mem' := ⋯, neg_mem' := ⋯ }
+@[reducible] def Liu1912.Source : {n r : ℕ} →
+  [inst : NeZero n] →
+    {k : ℤ} →
+      {B : Liu1912.Table n r k} →
+        Liu1912.Branch B → (R : Type) → [inst : CommRing R] → [Algebra Liu1912.Quadratic.K R] → Type :=
+fun {n r} [NeZero n] {k} {B} b R [CommRing R] [Algebra Liu1912.Quadratic.K R] =>
+  Liu1912.Quadratic.Chart R ⇑(FreeAbelianGroup.map b.s)
+structure Liu1912.Transfer {n r : ℕ} [NeZero n] {k : ℤ} {B : Liu1912.Table n r k} {b : Liu1912.Branch B} {A R : Type}
+  [CommRing A] [Algebra Liu1912.Quadratic.K A] [CommRing R] [Algebra Liu1912.Quadratic.K R] {P : Type} [AddCommGroup P]
+  (T : Liu1912.AffineTorus b A P) (S : Liu1912.Source b R) : Type
+number of parameters: 16
+fields:
+  Liu1912.Transfer.phi : A →ₐ[Liu1912.Quadratic.K] R
+  Liu1912.Transfer.monomial : ∀ (χ : ↥(Liu1912.Branch.characters B)),
+      (Liu1912.pull self.phi) (T.chart.split (Liu1912.Quadratic.mon (↥(Liu1912.Branch.characters B)) χ)) =
+        S.split (Liu1912.Quadratic.mon (FreeAbelianGroup (Fin n)) (Liu1912.exponents χ))
+constructor:
+  Liu1912.Transfer.mk {n r : ℕ} [NeZero n] {k : ℤ} {B : Liu1912.Table n r k} {b : Liu1912.Branch B} {A R : Type}
+    [CommRing A] [Algebra Liu1912.Quadratic.K A] [CommRing R] [Algebra Liu1912.Quadratic.K R] {P : Type}
+    [AddCommGroup P] {T : Liu1912.AffineTorus b A P} {S : Liu1912.Source b R} (phi : A →ₐ[Liu1912.Quadratic.K] R)
+    (monomial :
+      ∀ (χ : ↥(Liu1912.Branch.characters B)),
+        (Liu1912.pull phi) (T.chart.split (Liu1912.Quadratic.mon (↥(Liu1912.Branch.characters B)) χ)) =
+          S.split (Liu1912.Quadratic.mon (FreeAbelianGroup (Fin n)) (Liu1912.exponents χ))) :
+    Liu1912.Transfer T S
+def Liu1912.Transfer.Induces : {n r : ℕ} →
+  [inst : NeZero n] →
+    {k : ℤ} →
+      {B : Liu1912.Table n r k} →
+        {b : Liu1912.Branch B} →
+          {A R : Type} →
+            [inst_1 : CommRing A] →
+              [inst_2 : Algebra Liu1912.Quadratic.K A] →
+                [inst_3 : CommRing R] →
+                  [inst_4 : Algebra Liu1912.Quadratic.K R] →
+                    {P : Type} →
+                      [inst_5 : AddCommGroup P] →
+                        {T : Liu1912.AffineTorus b A P} →
+                          {S : Liu1912.Source b R} → Liu1912.Transfer T S → (b.Div →+ P ⧸ T.integral) → Prop :=
+fun {n r} [NeZero n] {k} {B} {b} {A R} [CommRing A] [Algebra Liu1912.Quadratic.K A] [CommRing R]
+    [Algebra Liu1912.Quadratic.K R] {P} [AddCommGroup P] {T} {S} F ψ =>
+  ∀ (p : R →ₐ[Liu1912.Quadratic.K] Liu1912.Quadratic.K) (d : b.Div),
+    (∀ (j : Fin n), Liu1912.Quadratic.ord (S.tuple p j) = b.pullOrder d j) →
+      ψ d = (QuotientAddGroup.mk' T.integral) (F.onPoints p)
+def Liu1912.Transfer.Result : {n r : ℕ} →
+  [inst : NeZero n] →
+    {k : ℤ} →
+      {B : Liu1912.Table n r k} →
+        {b : Liu1912.Branch B} →
+          {A R : Type} →
+            [inst_1 : CommRing A] →
+              [inst_2 : Algebra Liu1912.Quadratic.K A] →
+                [inst_3 : CommRing R] →
+                  [inst_4 : Algebra Liu1912.Quadratic.K R] →
+                    {P : Type} →
+                      [inst_5 : AddCommGroup P] →
+                        {T : Liu1912.AffineTorus b A P} → {S : Liu1912.Source b R} → Liu1912.Transfer T S → Prop :=
+fun {n r} [NeZero n] {k} {B} {b} {A R} [CommRing A] [Algebra Liu1912.Quadratic.K A] [CommRing R]
+    [Algebra Liu1912.Quadratic.K R] {P} [AddCommGroup P] {T} {S} F =>
+  Function.Surjective F.onPoints ∧
+    (∃! ψ, F.Induces ψ) ∧
+      ∀ (ψ : b.Div →+ P ⧸ T.integral), F.Induces ψ → Function.Surjective ⇑ψ ∧ ψ.ker = AddSubgroup.map b.push B.data.rel
+def Liu1912.Unramified.psi : {n r : ℕ} →
+  [inst : NeZero n] →
+    {k : ℤ} →
+      {V : Type} →
+        [inst_1 : AddCommGroup V] →
+          (D : Liu1912.Disc V) → (B : Liu1912.Table n r k) → Liu1912.Words (Fin n) →+ Liu1912.Unramified.Q D B :=
+fun {n r} [NeZero n] {k} {V} [AddCommGroup V] D B =>
+  (QuotientAddGroup.mk' (Liu1912.Unramified.orders D B).ker).comp (Liu1912.Unramified.representative D B)
+Liu1912.Quadratic.baseChange_injective : Function.Injective ⇑Liu1912.Quadratic.baseChange
+'Liu1912.Quadratic.baseChange_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+Liu1912.Quadratic.baseChange_C (z : ℂ) : Liu1912.Quadratic.baseChange (HahnSeries.C z) = HahnSeries.C z
+'Liu1912.Quadratic.baseChange_C' depends on axioms: [propext, Classical.choice, Quot.sound]
+Liu1912.Quadratic.baseChange_u :
+  Liu1912.Quadratic.baseChange ↑(Additive.toMul Liu1912.Quadratic.u) = ↑(Additive.toMul Liu1912.Quadratic.u) ^ 2
+'Liu1912.Quadratic.baseChange_u' depends on axioms: [propext, Classical.choice, Quot.sound]
+Liu1912.Quadratic.baseChange_coeff (f : Liu1912.Quadratic.L) (i : ℤ) :
+  (Liu1912.Quadratic.baseChange f).coeff (i + i) = f.coeff i
+'Liu1912.Quadratic.baseChange_coeff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Liu1912.Quadratic.baseChange_coeff_of_not_even (f : Liu1912.Quadratic.L) {i : ℤ} (hi : ¬Even i) :
+  (Liu1912.Quadratic.baseChange f).coeff i = 0
+'Liu1912.Quadratic.baseChange_coeff_of_not_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+Liu1912.Quadratic.order_baseChange (f : Liu1912.Quadratic.L) :
+  HahnSeries.order (Liu1912.Quadratic.baseChange f) = 2 * HahnSeries.order f
+'Liu1912.Quadratic.order_baseChange' depends on axioms: [propext, Classical.choice, Quot.sound]
+Liu1912.Quadratic.fixed_iff (f : Liu1912.Quadratic.L) :
+  Liu1912.Quadratic.twist f = f ↔ ∃ g, Liu1912.Quadratic.baseChange g = f
+'Liu1912.Quadratic.fixed_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Liu1912.Quadratic.fixed_field :
+  Liu1912.Quadratic.twistEquiv.toRingHom.eqLocusField (RingHom.id Liu1912.Quadratic.L) =
+    Liu1912.Quadratic.baseChange.fieldRange
+'Liu1912.Quadratic.fixed_field' depends on axioms: [propext, Classical.choice, Quot.sound]
+Liu1912.char_ext {n r : ℕ} [NeZero n] {k : ℤ} {B : Liu1912.Table n r k} {χ η : ↥(Liu1912.Branch.characters B)}
+  (h : ∀ (x : Fin n), (Liu1912.evaluate x) χ = (Liu1912.evaluate x) η) : χ = η
+'Liu1912.char_ext' depends on axioms: [propext, Classical.choice, Quot.sound]
+Liu1912.act_eval {n r : ℕ} [NeZero n] {k : ℤ} {B : Liu1912.Table n r k} (b : Liu1912.Branch B)
+  (χ : ↥(Liu1912.Branch.characters B)) (x : Fin n) : (Liu1912.evaluate x) (b.act χ) = (Liu1912.evaluate (b.s x)) χ
+'Liu1912.act_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+Liu1912.Frame.expand {n r : ℕ} [NeZero n] {k : ℤ} {B : Liu1912.Table n r k} {s : Fin n → Fin n} (F : Liu1912.Frame B s)
+  (χ : ↥(Liu1912.Branch.characters B)) : ∑ i, (Liu1912.evaluate (F.e i)) χ • F.d i = χ
+'Liu1912.Frame.expand' depends on axioms: [propext, Classical.choice, Quot.sound]
+Liu1912.Frame.perm_dual {n r : ℕ} [NeZero n] {k : ℤ} {B : Liu1912.Table n r k} (b : Liu1912.Branch B)
+  (F : Liu1912.Frame B b.s) (i : Fin r) : b.act (F.d i) = F.d (F.t i)
+'Liu1912.Frame.perm_dual' depends on axioms: [propext, Classical.choice, Quot.sound]
+Liu1912.Frame.total_eq (m : ℕ) (f : Fin m → ℤ) : Liu1912.Frame.total m f = ∑ i, f i
+'Liu1912.Frame.total_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+Liu1912.Frame.dual_eval {n r : ℕ} [NeZero n] {k : ℤ} {B : Liu1912.Table n r k} (c : Fin r → ℤ) (x : Fin n) :
+  (Liu1912.evaluate x) (Liu1912.Frame.dualRow B c) = Liu1912.Frame.lin B c x
+'Liu1912.Frame.dual_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+Liu1912.Frame.all {n r : ℕ} [NeZero n] {k : ℤ} {B : Liu1912.Table n r k} (b : Liu1912.Branch B)
+  (simple : (i : Fin r) → Liu1912.Frame B (B.s i)) : Nonempty (Liu1912.Frame B b.s)
+'Liu1912.Frame.all' depends on axioms: [propext, Classical.choice, Quot.sound]
+Liu1912.Frame.project_act {n r : ℕ} [NeZero n] {k : ℤ} {B : Liu1912.Table n r k} (b : Liu1912.Branch B)
+  (F : Liu1912.Frame B b.s) (x : Fin n) : F.project (b.s x) = b.act (F.project x)
+'Liu1912.Frame.project_act' depends on axioms: [propext, Classical.choice, Quot.sound]
+Liu1912.Frame.reproduce {n r : ℕ} [NeZero n] {k : ℤ} {B : Liu1912.Table n r k} {s : Fin n → Fin n}
+  (F : Liu1912.Frame B s) (χ : ↥(Liu1912.Branch.characters B)) : ∑ x, (Liu1912.evaluate x) χ • F.project x = χ
+'Liu1912.Frame.reproduce' depends on axioms: [propext, Classical.choice, Quot.sound]
+Liu1912.Frame.section_equivariant {n r : ℕ} [NeZero n] {k : ℤ} {B : Liu1912.Table n r k} {U : Type} [AddCommGroup U]
+  (b : Liu1912.Branch B) (D : Liu1912.Disc U) (F : Liu1912.Frame B b.s) (a : ↥(b.torus D)) (x : Fin n) :
+  (Liu1912.Frame.sectionMap b D F) a (b.s x) = D.sigma ((Liu1912.Frame.sectionMap b D F) a x)
+'Liu1912.Frame.section_equivariant' depends on axioms: [propext, Classical.choice, Quot.sound]
+Liu1912.Frame.section_product {n r : ℕ} [NeZero n] {k : ℤ} {B : Liu1912.Table n r k} {U : Type} [AddCommGroup U]
+  (b : Liu1912.Branch B) (D : Liu1912.Disc U) (F : Liu1912.Frame B b.s) (a : ↥(b.torus D)) :
+  b.product D ((Liu1912.Frame.sectionMap b D F) a) ⋯ = a
+'Liu1912.Frame.section_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+Liu1912.Branch.psi_surjective {n r : ℕ} [NeZero n] {k : ℤ} {B : Liu1912.Table n r k} (b : Liu1912.Branch B)
+  (F : Liu1912.Frame B b.s) : Function.Surjective ⇑(b.psi Liu1912.Quadratic.disc)
+'Liu1912.Branch.psi_surjective' depends on axioms: [propext, Classical.choice, Quot.sound]
+Liu1912.D4.surjective (b : Liu1912.Branch Liu1912.D4.table) : Function.Surjective ⇑(b.psi Liu1912.Quadratic.disc)
+'Liu1912.D4.surjective' depends on axioms: [propext, Classical.choice, Quot.sound]
+Liu1912.E6.surjective (b : Liu1912.Branch Liu1912.E6.table) : Function.Surjective ⇑(b.psi Liu1912.Quadratic.disc)
+'Liu1912.E6.surjective' depends on axioms: [propext, Classical.choice, Quot.sound]
+Liu1912.Quadratic.fixed_base (x : Liu1912.Quadratic.K) : Liu1912.Quadratic.twist ↑x = ↑x
+'Liu1912.Quadratic.fixed_base' depends on axioms: [propext, Classical.choice, Quot.sound]
+Liu1912.Quadratic.tau_pure {A : Type} [CommRing A] [Algebra Liu1912.Quadratic.K A] (l : Liu1912.Quadratic.L) (a : A) :
+  (Liu1912.Quadratic.tau A) (l ⊗ₜ[Liu1912.Quadratic.K] a) = Liu1912.Quadratic.twist l ⊗ₜ[Liu1912.Quadratic.K] a
+'Liu1912.Quadratic.tau_pure' depends on axioms: [propext, Classical.choice, Quot.sound]
+Liu1912.Quadratic.extend_pure {A : Type} [CommRing A] [Algebra Liu1912.Quadratic.K A]
+  (p : A →ₐ[Liu1912.Quadratic.K] Liu1912.Quadratic.K) (l : Liu1912.Quadratic.L) (a : A) :
+  (Liu1912.Quadratic.extend p) (l ⊗ₜ[Liu1912.Quadratic.K] a) = l * ↑(p a)
+'Liu1912.Quadratic.extend_pure' depends on axioms: [propext, Classical.choice, Quot.sound]
+Liu1912.Quadratic.extend_injective {A : Type} [CommRing A] [Algebra Liu1912.Quadratic.K A] :
+  Function.Injective Liu1912.Quadratic.extend
+'Liu1912.Quadratic.extend_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+Liu1912.Quadratic.extend_fixed {A : Type} [CommRing A] [Algebra Liu1912.Quadratic.K A]
+  (p : A →ₐ[Liu1912.Quadratic.K] Liu1912.Quadratic.K) (z : Liu1912.Quadratic.Split A) :
+  (Liu1912.Quadratic.extend p) ((Liu1912.Quadratic.tau A) z) = Liu1912.Quadratic.twist ((Liu1912.Quadratic.extend p) z)
+'Liu1912.Quadratic.extend_fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+Liu1912.Quadratic.extend_restrict {A : Type} [CommRing A] [Algebra Liu1912.Quadratic.K A]
+  (p : Liu1912.Quadratic.Split A →ₐ[Liu1912.Quadratic.L] Liu1912.Quadratic.L)
+  (h : ∀ (z : Liu1912.Quadratic.Split A), p ((Liu1912.Quadratic.tau A) z) = Liu1912.Quadratic.twist (p z)) :
+  Liu1912.Quadratic.extend (Liu1912.Quadratic.restrict p h) = p
+'Liu1912.Quadratic.extend_restrict' depends on axioms: [propext, Classical.choice, Quot.sound]
+Liu1912.Quadratic.Chart.eval_val {A : Type} [CommRing A] [Algebra Liu1912.Quadratic.K A] {M : Type} [AddCommGroup M]
+  {s : M → M} (C : Liu1912.Quadratic.Chart A s)
+  (p : Liu1912.Quadratic.Split A →ₐ[Liu1912.Quadratic.L] Liu1912.Quadratic.L) (x : M) :
+  ↑(Additive.toMul ((C.eval p) x)) = p (C.split (Liu1912.Quadratic.mon M x))
+'Liu1912.Quadratic.Chart.eval_val' depends on axioms: [propext, Classical.choice, Quot.sound]
+Liu1912.Quadratic.Chart.point_mon {A : Type} [CommRing A] [Algebra Liu1912.Quadratic.K A] {M : Type} [AddCommGroup M]
+  {s : M → M} (C : Liu1912.Quadratic.Chart A s) (a : M →+ Liu1912.Quadratic.U) (x : M) :
+  (C.point a) (C.split (Liu1912.Quadratic.mon M x)) = ↑(Additive.toMul (a x))
+'Liu1912.Quadratic.Chart.point_mon' depends on axioms: [propext, Classical.choice, Quot.sound]
+Liu1912.Quadratic.Chart.eval_point {A : Type} [CommRing A] [Algebra Liu1912.Quadratic.K A] {M : Type} [AddCommGroup M]
+  {s : M → M} (C : Liu1912.Quadratic.Chart A s) (a : M →+ Liu1912.Quadratic.U) : C.eval (C.point a) = a
+'Liu1912.Quadratic.Chart.eval_point' depends on axioms: [propext, Classical.choice, Quot.sound]
+Liu1912.Quadratic.Chart.ext_mon {A : Type} [CommRing A] [Algebra Liu1912.Quadratic.K A] {M : Type} [AddCommGroup M]
+  {s : M → M} (C : Liu1912.Quadratic.Chart A s)
+  {p q : Liu1912.Quadratic.Split A →ₐ[Liu1912.Quadratic.L] Liu1912.Quadratic.L}
+  (h : ∀ (x : M), p (C.split (Liu1912.Quadratic.mon M x)) = q (C.split (Liu1912.Quadratic.mon M x))) : p = q
+'Liu1912.Quadratic.Chart.ext_mon' depends on axioms: [propext, Classical.choice, Quot.sound]
+Liu1912.Quadratic.Chart.point_eval {A : Type} [CommRing A] [Algebra Liu1912.Quadratic.K A] {M : Type} [AddCommGroup M]
+  {s : M → M} (C : Liu1912.Quadratic.Chart A s)
+  (p : Liu1912.Quadratic.Split A →ₐ[Liu1912.Quadratic.L] Liu1912.Quadratic.L) : C.point (C.eval p) = p
+'Liu1912.Quadratic.Chart.point_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+Liu1912.Quadratic.Chart.point_fixed {A : Type} [CommRing A] [Algebra Liu1912.Quadratic.K A] {M : Type} [AddCommGroup M]
+  {s : M → M} (C : Liu1912.Quadratic.Chart A s) (a : M →+ Liu1912.Quadratic.U)
+  (ha : ∀ (x : M), a (s x) = Liu1912.Quadratic.sigma (a x)) (z : Liu1912.Quadratic.Split A) :
+  (C.point a) ((Liu1912.Quadratic.tau A) z) = Liu1912.Quadratic.twist ((C.point a) z)
+'Liu1912.Quadratic.Chart.point_fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+Liu1912.AffineTorus.integral_iff {n r : ℕ} [NeZero n] {k : ℤ} {B : Liu1912.Table n r k} {b : Liu1912.Branch B}
+  {A : Type} [CommRing A] [Algebra Liu1912.Quadratic.K A] {P : Type} [AddCommGroup P] (T : Liu1912.AffineTorus b A P)
+  (p : P) : p ∈ T.integral ↔ T.identify p ∈ (b.orders Liu1912.Quadratic.disc).ker
+'Liu1912.AffineTorus.integral_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Liu1912.AffineTorus.integral_image {n r : ℕ} [NeZero n] {k : ℤ} {B : Liu1912.Table n r k} {b : Liu1912.Branch B}
+  {A : Type} [CommRing A] [Algebra Liu1912.Quadratic.K A] {P : Type} [AddCommGroup P] (T : Liu1912.AffineTorus b A P) :
+  AddSubgroup.map T.identify.toAddMonoidHom T.integral = (b.orders Liu1912.Quadratic.disc).ker
+'Liu1912.AffineTorus.integral_image' depends on axioms: [propext, Classical.choice, Quot.sound]
+Liu1912.AffineTorus.quotient_mk {n r : ℕ} [NeZero n] {k : ℤ} {B : Liu1912.Table n r k} {b : Liu1912.Branch B} {A : Type}
+  [CommRing A] [Algebra Liu1912.Quadratic.K A] {P : Type} [AddCommGroup P] (T : Liu1912.AffineTorus b A P) (p : P) :
+  T.quotient ((QuotientAddGroup.mk' T.integral) p) = (b.reduce Liu1912.Quadratic.disc) (T.identify p)
+'Liu1912.AffineTorus.quotient_mk' depends on axioms: [propext, Classical.choice, Quot.sound]
+Liu1912.natural {A R : Type} [CommRing A] [Algebra Liu1912.Quadratic.K A] [CommRing R] [Algebra Liu1912.Quadratic.K R]
+  (φ : A →ₐ[Liu1912.Quadratic.K] R) (p : R →ₐ[Liu1912.Quadratic.K] Liu1912.Quadratic.K)
+  (z : Liu1912.Quadratic.Split A) :
+  (Liu1912.Quadratic.extend (p.comp φ)) z = (Liu1912.Quadratic.extend p) ((Liu1912.pull φ) z)
+'Liu1912.natural' depends on axioms: [propext, Classical.choice, Quot.sound]
+Liu1912.Source.equivariant {n r : ℕ} [NeZero n] {k : ℤ} {B : Liu1912.Table n r k} {b : Liu1912.Branch B} {R : Type}
+  [CommRing R] [Algebra Liu1912.Quadratic.K R] (S : Liu1912.Source b R)
+  (p : R →ₐ[Liu1912.Quadratic.K] Liu1912.Quadratic.K) (j : Fin n) :
+  S.tuple p (b.s j) = Liu1912.Quadratic.sigma (S.tuple p j)
+'Liu1912.Source.equivariant' depends on axioms: [propext, Classical.choice, Quot.sound]
+Liu1912.Source.all_tuples {n r : ℕ} [NeZero n] {k : ℤ} {B : Liu1912.Table n r k} {b : Liu1912.Branch B} {R : Type}
+  [CommRing R] [Algebra Liu1912.Quadratic.K R] (S : Liu1912.Source b R) (f : Fin n → Liu1912.Quadratic.U)
+  (hf : ∀ (j : Fin n), f (b.s j) = Liu1912.Quadratic.sigma (f j)) : ∃ p, S.tuple p = f
+'Liu1912.Source.all_tuples' depends on axioms: [propext, Classical.choice, Quot.sound]
+Liu1912.Transfer.product_formula {n r : ℕ} [NeZero n] {k : ℤ} {B : Liu1912.Table n r k} {b : Liu1912.Branch B}
+  {A R : Type} [CommRing A] [Algebra Liu1912.Quadratic.K A] [CommRing R] [Algebra Liu1912.Quadratic.K R] {P : Type}
+  [AddCommGroup P] {T : Liu1912.AffineTorus b A P} {S : Liu1912.Source b R} (F : Liu1912.Transfer T S)
+  (p : R →ₐ[Liu1912.Quadratic.K] Liu1912.Quadratic.K) :
+  T.identify (F.onPoints p) = b.product Liu1912.Quadratic.disc (S.tuple p) ⋯
+'Liu1912.Transfer.product_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+Liu1912.Transfer.point_surjective {n r : ℕ} [NeZero n] {k : ℤ} {B : Liu1912.Table n r k} {b : Liu1912.Branch B}
+  {A R : Type} [CommRing A] [Algebra Liu1912.Quadratic.K A] [CommRing R] [Algebra Liu1912.Quadratic.K R] {P : Type}
+  [AddCommGroup P] {T : Liu1912.AffineTorus b A P} {S : Liu1912.Source b R} (F : Liu1912.Transfer T S)
+  (H : Liu1912.Frame B b.s) : Function.Surjective F.onPoints
+'Liu1912.Transfer.point_surjective' depends on axioms: [propext, Classical.choice, Quot.sound]
+Liu1912.Transfer.exists_unique {n r : ℕ} [NeZero n] {k : ℤ} {B : Liu1912.Table n r k} {b : Liu1912.Branch B}
+  {A R : Type} [CommRing A] [Algebra Liu1912.Quadratic.K A] [CommRing R] [Algebra Liu1912.Quadratic.K R] {P : Type}
+  [AddCommGroup P] {T : Liu1912.AffineTorus b A P} {S : Liu1912.Source b R} (F : Liu1912.Transfer T S) :
+  ∃! ψ, F.Induces ψ
+'Liu1912.Transfer.exists_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+Liu1912.Transfer.exactness {n r : ℕ} [NeZero n] {k : ℤ} {B : Liu1912.Table n r k} {b : Liu1912.Branch B} {A R : Type}
+  [CommRing A] [Algebra Liu1912.Quadratic.K A] [CommRing R] [Algebra Liu1912.Quadratic.K R] {P : Type} [AddCommGroup P]
+  {T : Liu1912.AffineTorus b A P} {S : Liu1912.Source b R} (F : Liu1912.Transfer T S) (H : Liu1912.Frame B b.s)
+  (ψ : b.Div →+ P ⧸ T.integral) (hψ : F.Induces ψ) : Function.Surjective ⇑ψ ∧ ψ.ker = AddSubgroup.map b.push B.data.rel
+'Liu1912.Transfer.exactness' depends on axioms: [propext, Classical.choice, Quot.sound]
+Liu1912.Transfer.assemble {n r : ℕ} [NeZero n] {k : ℤ} {B : Liu1912.Table n r k} {b : Liu1912.Branch B} {A R : Type}
+  [CommRing A] [Algebra Liu1912.Quadratic.K A] [CommRing R] [Algebra Liu1912.Quadratic.K R] {P : Type} [AddCommGroup P]
+  {T : Liu1912.AffineTorus b A P} {S : Liu1912.Source b R} (F : Liu1912.Transfer T S)
+  (simple : (i : Fin r) → Liu1912.Frame B (B.s i)) : F.Result
+'Liu1912.Transfer.assemble' depends on axioms: [propext, Classical.choice, Quot.sound]
+Liu1912.D4.local_result {A R : Type} [CommRing A] [Algebra Liu1912.Quadratic.K A] [CommRing R]
+  [Algebra Liu1912.Quadratic.K R] {P : Type} [AddCommGroup P] {b : Liu1912.Branch Liu1912.D4.table}
+  {T : Liu1912.AffineTorus b A P} {S : Liu1912.Source b R} (F : Liu1912.Transfer T S) : F.Result
+'Liu1912.D4.local_result' depends on axioms: [propext, Classical.choice, Quot.sound]
+Liu1912.E6.local_result {A R : Type} [CommRing A] [Algebra Liu1912.Quadratic.K A] [CommRing R]
+  [Algebra Liu1912.Quadratic.K R] {P : Type} [AddCommGroup P] {b : Liu1912.Branch Liu1912.E6.table}
+  {T : Liu1912.AffineTorus b A P} {S : Liu1912.Source b R} (F : Liu1912.Transfer T S) : F.Result
+'Liu1912.E6.local_result' depends on axioms: [propext, Classical.choice, Quot.sound]
+Liu1912.Unramified.section_product {n r : ℕ} [NeZero n] {k : ℤ} {B : Liu1912.Table n r k} {s : Fin n → Fin n} {V : Type}
+  [AddCommGroup V] (F : Liu1912.Frame B s) (a : Liu1912.Unramified.Torus V B) :
+  (Liu1912.Unramified.product B fun j => a (F.project j)) = a
+'Liu1912.Unramified.section_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+Liu1912.Unramified.valuation {n r : ℕ} [NeZero n] {k : ℤ} {B : Liu1912.Table n r k} {V : Type} [AddCommGroup V]
+  (D : Liu1912.Disc V) (m : Liu1912.Words (Fin n)) (χ : ↥(Liu1912.Branch.characters B)) :
+  (Liu1912.Unramified.orders D B) ((Liu1912.Unramified.representative D B) m) χ = ↑χ m
+'Liu1912.Unramified.valuation' depends on axioms: [propext, Classical.choice, Quot.sound]
+Liu1912.Unramified.kernel {n r : ℕ} [NeZero n] {k : ℤ} {V : Type} [AddCommGroup V] (D : Liu1912.Disc V)
+  (B : Liu1912.Table n r k) : (Liu1912.Unramified.psi D B).ker = B.data.rel
+'Liu1912.Unramified.kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+Liu1912.Unramified.descent {n r : ℕ} [NeZero n] {k : ℤ} {V : Type} [AddCommGroup V] (D : Liu1912.Disc V)
+  (B : Liu1912.Table n r k) (f : Fin n → V) :
+  (Liu1912.Unramified.psi D B) (∑ j, D.ord (f j) • FreeAbelianGroup.of j) =
+    (QuotientAddGroup.mk' (Liu1912.Unramified.orders D B).ker) (Liu1912.Unramified.product B f)
+'Liu1912.Unramified.descent' depends on axioms: [propext, Classical.choice, Quot.sound]
+Liu1912.Unramified.surjective {n r : ℕ} [NeZero n] {k : ℤ} {B : Liu1912.Table n r k} {s : Fin n → Fin n} {V : Type}
+  [AddCommGroup V] (D : Liu1912.Disc V) (F : Liu1912.Frame B s) : Function.Surjective ⇑(Liu1912.Unramified.psi D B)
+'Liu1912.Unramified.surjective' depends on axioms: [propext, Classical.choice, Quot.sound]
+Liu1912.Unramified.d4 : Function.Surjective ⇑(Liu1912.Unramified.psi Liu1912.Quadratic.disc Liu1912.D4.table)
+'Liu1912.Unramified.d4' depends on axioms: [propext, Classical.choice, Quot.sound]
+Liu1912.Unramified.e6 : Function.Surjective ⇑(Liu1912.Unramified.psi Liu1912.Quadratic.disc Liu1912.E6.table)
+'Liu1912.Unramified.e6' depends on axioms: [propext, Classical.choice, Quot.sound]
+151 named theorems checked. All axiom lists within allowlist.
+$ lake env leanchecker Solution
+Solution replayed successfully.
+$ lake env leanchecker Instances
+Instances replayed successfully.
+$ lake env leanchecker Divisors
+Divisors replayed successfully.
+$ lake env leanchecker Ramification
+Ramification replayed successfully.
+$ lake env leanchecker Laurent
+Laurent replayed successfully.
+$ lake env leanchecker FixedField
+FixedField replayed successfully.
+$ lake env leanchecker Frames
+Frames replayed successfully.
+$ lake env leanchecker Surjection
+Surjection replayed successfully.
+$ lake env leanchecker Descent
+Descent replayed successfully.
+$ lake env leanchecker LocalPoints
+LocalPoints replayed successfully.
+$ lake env leanchecker Unramified
+Unramified replayed successfully.
