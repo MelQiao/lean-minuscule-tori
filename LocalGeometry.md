@@ -1,3 +1,5 @@
+> **Historical note for [the v2 coordinate proof](https://github.com/MelQiao/lean-minuscule-tori/tree/452d1d3728888726eaab0a2bf0873215e6798e1c).** Scope statements below refer to that revision. The [v3 comparison](README.md#what-the-three-stages-prove) now constructs the Weil restriction and identifies the local maps under the [geometric inputs](V3-INPUTS.md).
+
 # From the centralizer to the local divisor map
 
 The reference is Jihao Liu, [liuxiv:2612.0205v2](https://jihaoliu.org/abs/2612.0205v2/), Set-up 19.1, Lemma 19.2(3), Construction 19.3, Lemma 19.4(2) and Proposition 19.13, Step 2. We give the application to the geometric objects on paper first. The following sections specify exactly what Lean proves.

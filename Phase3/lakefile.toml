@@ -1,0 +1,121 @@
+name = "liu1912_arrow"
+defaultTargets = ["ArrowDescent", "ArrowProduct", "ArrowGeneric", "ArrowSheets", "ArrowLaw", "ArrowUnique", "ArrowCurve", "ArrowSpecialize", "ArrowGeometric", "ArrowMonomial", "ArrowTransfer", "ArrowInduced", "ArrowOrder", "ArrowOrdinary", "ArrowSquare", "ArrowSplitSquare", "ArrowBranchSquare", "ArrowWeights", "ArrowData", "ArrowOrdinaryAt", "ArrowBranchAt", "ArrowParameter", "ArrowNaturality", "ArrowRebase", "ArrowSubstitution", "ArrowRealized", "ArrowTransport", "ArrowChanges", "ArrowAligned", "ArrowChoices", "PhaseThree", "ArrowCases", "ArrowClosed", "ArrowPresentations", "ArrowExchange", "ArrowSigns", "ArrowLift"]
+
+[leanOptions]
+autoImplicit = false
+relaxedAutoImplicit = false
+
+[[require]]
+name = "liu1912_target"
+path = "../Phase2"
+
+[[lean_lib]]
+name = "ArrowDescent"
+
+[[lean_lib]]
+name = "ArrowProduct"
+
+[[lean_lib]]
+name = "ArrowGeneric"
+
+[[lean_lib]]
+name = "ArrowSheets"
+
+[[lean_lib]]
+name = "ArrowLaw"
+
+[[lean_lib]]
+name = "ArrowUnique"
+
+[[lean_lib]]
+name = "ArrowCurve"
+
+[[lean_lib]]
+name = "ArrowSpecialize"
+
+[[lean_lib]]
+name = "ArrowGeometric"
+
+[[lean_lib]]
+name = "ArrowMonomial"
+
+[[lean_lib]]
+name = "ArrowTransfer"
+
+[[lean_lib]]
+name = "ArrowInduced"
+
+[[lean_lib]]
+name = "ArrowOrder"
+
+[[lean_lib]]
+name = "ArrowOrdinary"
+
+[[lean_lib]]
+name = "ArrowSquare"
+
+[[lean_lib]]
+name = "ArrowSplitSquare"
+
+[[lean_lib]]
+name = "ArrowBranchSquare"
+
+[[lean_lib]]
+name = "ArrowWeights"
+
+[[lean_lib]]
+name = "ArrowData"
+
+[[lean_lib]]
+name = "ArrowOrdinaryAt"
+
+[[lean_lib]]
+name = "ArrowBranchAt"
+
+[[lean_lib]]
+name = "ArrowParameter"
+
+[[lean_lib]]
+name = "ArrowNaturality"
+
+[[lean_lib]]
+name = "ArrowRebase"
+
+[[lean_lib]]
+name = "ArrowSubstitution"
+
+[[lean_lib]]
+name = "ArrowRealized"
+
+[[lean_lib]]
+name = "ArrowTransport"
+
+[[lean_lib]]
+name = "ArrowChanges"
+
+[[lean_lib]]
+name = "ArrowAligned"
+
+[[lean_lib]]
+name = "ArrowChoices"
+
+[[lean_lib]]
+name = "PhaseThree"
+
+[[lean_lib]]
+name = "ArrowCases"
+
+[[lean_lib]]
+name = "ArrowClosed"
+
+[[lean_lib]]
+name = "ArrowPresentations"
+
+[[lean_lib]]
+name = "ArrowExchange"
+
+[[lean_lib]]
+name = "ArrowSigns"
+
+[[lean_lib]]
+name = "ArrowLift"

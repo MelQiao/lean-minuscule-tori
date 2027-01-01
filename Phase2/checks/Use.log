@@ -1,0 +1,75 @@
+4013b9a249ad42b2999493e0295c8b5f9111b77fb2e6e2177d9963ed0dd53d47  checks/Use.lean
+e797d165ed2400df54c17e6116e0cb040c0a405fff5df892c4293a78b082fbb4  target.sha256
+Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+$ lake env lean -DwarningAsError=true -R checks -o "$OUT/Use.olean" checks/Use.lean
+IndependentPhaseTwo.words_use {R M N : Type} [AddCommGroup M] [Module ℂ M] [AddCommGroup N] [Module ℂ N]
+  {P : RootPairing R ℂ M N} {Δ : Type} [Group Δ] (η : Δ →* P.Aut) {B : P.Base} {n r : ℕ} [NeZero n] {m : ℤ}
+  {ι : Fin r ≃ ↥B.support} {T : Table n r m} [P.IsCrystallographic] [P.IsRootSystem] [Fintype R] [P.IsReduced]
+  (c : Numbered B ι T) (h : T.Checked) (hl : T.LocalData)
+  (he : ∃ δ, ∀ (j : Fin r), (↑(η δ)).indexEquiv ↑(ι j) = ↑(ι (T.perm j))) [Finite (GroupOf η)] {X Y V : Scheme}
+  {f : Y ⟶ X} {ρ : GroupOf η →* Aut Y} {U : X.Opens} (reg : RegularPart f ρ U) (π : X ⟶ Spec ↧ℂ) [Smooth π] [IsProper π]
+  [ConnectedSpace ↥X] [Smooth (f ≫ π)] [IsProper (f ≫ π)] (hdim : topologicalKrullDim ↥X = 1)
+  (hdimY : topologicalKrullDim ↥Y ≤ 1) (p : V ⟶ ↑U) [IsFinite p] [Nonempty ↥V] (i : V ⟶ Y) [IsOpenImmersion i]
+  (hi : DenseRange ⇑i) (hc : i ≫ f = p ≫ U.ι) (τ : GroupOf η →* Aut V)
+  (hτ : ∀ (g : GroupOf η), i ≫ (ρ g).asIso.hom = (τ g).asIso.hom ≫ i) (hf : ∀ (g : GroupOf η), (ρ g).asIso.hom ≫ f = f)
+  (branch : ∀ (y : ↥Y), IsClosed {f y} → f y ∉ U → ∃ α, ExactInertia ρ y (mirror (embed η) α))
+  (spanP : Function.Surjective ⇑(value P)) {G A D : Type} [CommRing G] [HopfAlgebra (↑X.functionField) G] [CommRing A]
+  [HopfAlgebra (↑X.functionField) A] [IsCocomm (↑X.functionField) A] [AddCommGroup D] [Module (↑X.functionField) D]
+  (C : Centralizer (↑X.functionField) G A D) (J : C.Normalization ↑Y.functionField ↥(P.rootSpan ℤ)) :
+  ByLabel ρ f hf J.split (labelled c h) →
+    ∀ (y : ↥Y),
+      IsClosed {f y} →
+        ∀ (t : completedAt (f y)),
+          Irreducible t →
+            f y ∈ U →
+              ∀ {S : Type} [inst : CommRing S] [inst✝ : Algebra (↑X.functionField) S] (μ : A →ₐ[↑X.functionField] S),
+                ∃ d dc,
+                  ComplexDisc π (f y) d ∧
+                    d t = PowerSeries.X ∧
+                      ComplexDisc (f ≫ π) y dc ∧
+                        dc ((completedPull f ⋯) t) = PowerSeries.X ∧
+                          ∃ v P₀,
+                            v.toRingHom = expansion dc ∧
+                              Generic f ρ hf y L dc P₀ ∧
+                                OrdinaryTarget c h C J v ∧
+                                  ∀
+                                    (W :
+                                      CurveWeilBase.Model (↑X.functionField) S ↑(quotient ρ f hf (Fin n)).functionField)
+                                    (i : Fin n),
+                                    SendsOne c h ρ f hf ⋯ C J μ W i →
+                                      ∀ {Ω : Type} [inst_1 : Field Ω] [inst_2 : Algebra L Ω] (Bv : ValuationSubring Ω)
+                                        (hB : Dominates Bv)
+                                        (w :
+                                          (z : CurveFibre.Points (toBase ρ f hf (Fin n)) (f y)) → completedAt ↑z ≃+* O)
+                                        (ψ : Words (CurveFibre.Points (toBase ρ f hf (Fin n)) (f y)) →+ C.Q L Bv),
+                                        (∀ (q : S →ₐ[↑X.functionField] L),
+                                            ψ (valuation P₀.e w (weilUnit W q)) = (C.classOf L Bv) (imageOf C μ q)) →
+                                          ∀ (m_1 : Words (Fin n)),
+                                            (ordinaryAt c h spanP C Bv hB (specialize v J.split))
+                                                (ψ ((CurveQuotient.divisor ρ f hf y ⋯) m_1)) =
+                                              (integralValue c h) m_1
+'IndependentPhaseTwo.words_use' depends on axioms: [propext, Classical.choice, Quot.sound]
+IndependentPhaseTwo.branch_use {R M N : Type} [AddCommGroup M] [Module ℂ M] [AddCommGroup N] [Module ℂ N]
+  {P : RootPairing R ℂ M N} {Δ : Type} [Group Δ] (η : Δ →* P.Aut) {B : P.Base} {n r : ℕ} [NeZero n] {m : ℤ}
+  {ι : Fin r ≃ ↥B.support} {T : Table n r m} [P.IsCrystallographic] [P.IsRootSystem] [Fintype R] [P.IsReduced]
+  (c : Numbered B ι T) (h : T.Checked) (hl : T.LocalData)
+  (he : ∃ δ, ∀ (j : Fin r), (↑(η δ)).indexEquiv ↑(ι j) = ↑(ι (T.perm j))) [Finite (GroupOf η)] {X Y V : Scheme}
+  {f : Y ⟶ X} {ρ : GroupOf η →* Aut Y} {U : X.Opens} (reg : RegularPart f ρ U) (π : X ⟶ Spec ↧ℂ) [Smooth π] [IsProper π]
+  [ConnectedSpace ↥X] [Smooth (f ≫ π)] [IsProper (f ≫ π)] (hdim : topologicalKrullDim ↥X = 1)
+  (hdimY : topologicalKrullDim ↥Y ≤ 1) (p : V ⟶ ↑U) [IsFinite p] [Nonempty ↥V] (i : V ⟶ Y) [IsOpenImmersion i]
+  (hi : DenseRange ⇑i) (hc : i ≫ f = p ≫ U.ι) (τ : GroupOf η →* Aut V)
+  (hτ : ∀ (g : GroupOf η), i ≫ (ρ g).asIso.hom = (τ g).asIso.hom ≫ i) (hf : ∀ (g : GroupOf η), (ρ g).asIso.hom ≫ f = f)
+  (branch : ∀ (y : ↥Y), IsClosed {f y} → f y ∉ U → ∃ α, ExactInertia ρ y (mirror (embed η) α))
+  (spanP : Function.Surjective ⇑(value P)) {G A D : Type} [CommRing G] [HopfAlgebra (↑X.functionField) G] [CommRing A]
+  [HopfAlgebra (↑X.functionField) A] [IsCocomm (↑X.functionField) A] [AddCommGroup D] [Module (↑X.functionField) D]
+  (C : Centralizer (↑X.functionField) G A D) (J : C.Normalization ↑Y.functionField ↥(P.rootSpan ℤ)) :
+  ByLabel ρ f hf J.split (labelled c h) →
+    ∀ (y : ↥Y),
+      IsClosed {f y} →
+        ∀ (t : completedAt (f y)),
+          Irreducible t → f y ∉ U → ∃ d b W, Dominates W ∧ d t = PowerSeries.X ∧ Nonempty (C.Q K W ≃+ b.Q disc)
+'IndependentPhaseTwo.branch_use' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean exit code 0
+$ lake env sh -c 'LEAN_PATH="$OUT:$LEAN_PATH" leanchecker --verbose Use'
+replaying Use
+leanchecker exit code 0

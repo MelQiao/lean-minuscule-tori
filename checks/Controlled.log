@@ -1,0 +1,41 @@
+bb33b7c465483a4d296a5ded8af43dc1b5cac000da4d7a8d89affab18a1ab757  checks/Controlled.lean
+Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Referee.pair :
+  Referee.b.s 0 = 0 ∧
+    Referee.b.s 20 = 20 ∧ Liu1912.D4.table.data.value (FreeAbelianGroup.of 0 + FreeAbelianGroup.of 20) = 0
+'Referee.pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+Referee.sigma_t : Liu1912.Quadratic.sigma Referee.t = Referee.t
+'Referee.sigma_t' depends on axioms: [propext, Classical.choice, Quot.sound]
+Referee.equivariant (j : Fin 24) : Referee.bad (Referee.b.s j) = Liu1912.Quadratic.disc.sigma (Referee.bad j)
+'Referee.equivariant' depends on axioms: [propext, Classical.choice, Quot.sound]
+Referee.sum_zero {n : ℕ} {M : Type} [AddCommGroup M] (x : M) (i j : Fin n) (φ : Fin n → ℤ) (h : φ i + φ j = 0)
+  (f : Fin n → M) (he : ∀ (l : Fin n), f l = (if l = i then x else 0) + if l = j then x else 0) : ∑ l, φ l • f l = 0
+'Referee.sum_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+Referee.cancellation_general {n r : ℕ} [NeZero n] {k : ℤ} {B : Liu1912.Table n r k} (c : Liu1912.Branch B) (i j : Fin n)
+  (hij : B.data.value (FreeAbelianGroup.of i + FreeAbelianGroup.of j) = 0) (f : Fin n → Liu1912.Quadratic.U)
+  (hf : ∀ (l : Fin n), f (c.s l) = Liu1912.Quadratic.disc.sigma (f l))
+  (he : ∀ (l : Fin n), f l = (if l = i then Referee.t else 0) + if l = j then Referee.t else 0) :
+  c.product Liu1912.Quadratic.disc f hf = 0
+'Referee.cancellation_general' depends on axioms: [propext, Classical.choice, Quot.sound]
+Referee.cancellation : Referee.b.product Liu1912.Quadratic.disc Referee.bad Referee.equivariant = 0
+'Referee.cancellation' depends on axioms: [propext, Classical.choice, Quot.sound]
+Referee.changes_identity_divisor :
+  Liu1912.Quadratic.ord (Referee.bad 0) = 2 ∧
+    Liu1912.Quadratic.ord (Referee.bad 20) = 2 ∧
+      ¬∀ (j : Fin 24), Liu1912.Quadratic.ord (Referee.bad j) = Referee.b.pullOrder 0 j
+'Referee.changes_identity_divisor' depends on axioms: [propext, Classical.choice, Quot.sound]
+Referee.excludes_shift {R E : Type} [CommRing R] [Algebra Liu1912.Quadratic.K R] [CommRing E]
+  [Algebra Liu1912.Quadratic.K E] (W : Liu1912.Weil R E) (S : Liu1912.Source Referee.b R)
+  (σ : Fin 24 → E →ₐ[Liu1912.Quadratic.K] Liu1912.Quadratic.L)
+  (hS :
+    ∀ (j : Fin 24),
+      S.split (Liu1912.Quadratic.mon (FreeAbelianGroup (Fin 24)) (FreeAbelianGroup.of j)) = ↑(W.coordinate (σ j))) :
+  S.tuple (W.points.symm 1) ≠ Referee.bad
+'Referee.excludes_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+Referee.b : Liu1912.Branch Liu1912.D4.table
+'Referee.b' depends on axioms: [propext, Quot.sound]
+Referee.t : Liu1912.Quadratic.U
+'Referee.t' depends on axioms: [propext, Classical.choice, Quot.sound]
+Referee.bad (j : Fin 24) : Liu1912.Quadratic.U
+'Referee.bad' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Controlled

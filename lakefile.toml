@@ -1,5 +1,5 @@
 name = "liu1912"
-defaultTargets = ["Solution", "Instances", "Divisors", "Ramification", "Laurent", "FixedField", "Frames", "Surjection", "Descent", "LocalPoints", "Unramified"]
+defaultTargets = ["Solution", "Instances", "Divisors", "Ramification", "Laurent", "FixedField", "Frames", "Surjection", "Descent", "LocalPoints", "Unramified", "FibreQuotient", "GenericSheets", "DiscInvariants", "LocalFactors", "SheetOrders", "IntegralOrders", "ProductPlace", "Nonbranch", "SheetSplit", "WeilPoints", "WeilChart", "CanonicalSource", "AffineSource", "NonbranchAffine", "PuncturedProduct", "CompletionCRT", "CompletionTensor", "CompletedFibre", "InertiaLift", "CompletedOrder", "CompletedSource", "FormalMap", "CurveIndex", "CurveDisc", "FixedParameter", "CurvePullback", "CurveCoordinates", "CurveParameter", "CurveQuotient", "CurveQuotientIndex", "CurveBase", "CurveTowers", "CurveWeilBase", "CurveWeilUniversal", "CurveWeil", "CurveFormal", "CurveModel", "CurveSource", "CurveComparison", "CurveScheme", "CurveSchemeCover", "CurveSchemeStalk", "CurveSchemeFibre", "CurveSchemeParameter", "CurveSchemeAction", "CurveSchemeSmooth", "CurveGeneric", "CurveGenericFibre", "CurveGenericScheme", "CurveSchemeDegree", "CurveSchemeMap", "CurveSchemeChart", "CurveCover", "CurveSchemeComparison", "CurveSmoothLocal", "CurveConnected", "CurveProjective", "CurveOpenModel", "CurveExtendSections", "CurveExtendMap", "CurveExtend", "CurveExtendOpen", "CurveRegularModel", "CurveTestFunction", "CurveTransport", "CurveSpec", "CurveSpecStalk", "CurveSpecFormal", "CurveSpecOpen", "CurveSpecChart", "CurveSpecCover", "CurveStalkTransport", "CurveInvariantAway", "CurveTensor", "CurveTensorScheme", "CurveTensorChart", "CurveTensorModel", "CurveQuotientDiagram", "CurveQuotientGlue", "CurveQuotientLabel", "CurveQuotientFinite", "CurveFibrePoints", "CurveQuotientPoints", "CurveQuotientDescAffine", "CurveQuotientDescChart", "CurveQuotientDesc", "CurveQuotientFormal", "CurveQuotientMove", "CurveProjection", "CurveQuotientStalk", "CurveQuotientChart", "CurveQuotientLocal", "CurveQuotientTest", "CurveWeights", "CurveCounts", "CurveGeometric", "CurveSupport", "CurveDivisors", "CurveCoequalizer", "CurveSanity", "CurveTube", "CurveGlobalField", "CurveGlobalSplit", "CurveGlobal", "CurveMeromorphic", "CurveOrders", "CurveRead", "CurveValues", "CurveValuation", "CurveRealization", "CurvePresent", "CurvePuncture", "CurveInvert", "CurveExamples", "CurveChecks", "CurveCanonical", "CurveIdentify", "CurveDenseModel", "CurveLaurentMap", "CurveTensorGerm", "CurveChange", "CurveMeromorphicMove", "CurveUnits", "CurveResult", "CurveDenseDimension", "CurveExtendProper", "CurveModelProjection", "CurveModelOpen", "CurveBoundary", "CurveCompatibility", "CurveMissingPoint", "CurveFromOpen", "CurveGenericPoint", "CurveOpenPoint", "CurvePointsOver", "CurveReflection", "CurveIntegralLift", "CurveMonodromy", "CurveRecover", "CurvePointChart", "CurveExpansionRigid", "CurveSchemePoint", "CurveFieldPoint", "CurveGenericArrow", "CurvePointReturn", "CurveGaloisPoint", "CurveQuadraticExtension", "CurveGaloisLabels", "CurveCameralDescent", "CurveDiagram", "CurveGenerators", "CurveWeyl", "CurveConjugation", "CurveLocalReflection", "CurveBranchInput", "CurveAtPoint", "CurveFromRegular", "CurveOneGeneric", "CurveTameParameter", "CurveDiscDeck", "CurveRotation", "CurveRootCycle", "CurveRootSigns", "CurveRootWall", "CurveRootAverage", "CurveCartan", "CurveDiscriminant", "CurveRootPair", "CurveCartanOpen", "CurveRootLattice", "CurveRootGroup", "CurveRootWord", "CurveRootChamber", "CurveRootFree", "CurveComponent", "CurveComponentConnect", "CurveComponentModel", "CurveProperUnit", "CurveRootVanish", "CurveGenericSection", "CurveCartanFrame", "CurveCartanRead", "CurveComponentRoot", "CurveAtlas", "CurveAtlasZero", "CurveAuxiliary", "CurveAtlasRoot", "CurveAtlasConnected", "CurveOddUnit", "CurveRootParameter", "CurveAtlasParameter", "CurveAtlasSource", "CurveWeylImage", "CurveDiagramGroup", "CurveCartanAlgebra", "CurveCartanDisc", "CurveDiagramPull", "CurveDiagramDescend", "CurveCartanTensor", "CurveJoint", "CurveCartanSection", "CurveTwistedFrame", "CurveTwistedAtlas", "CurvePairs", "CurveRootConjugate", "CurveChosenPoint", "CurveTwistedMove", "CurveCanonicalForms", "CurveSquareOver", "CurveChosenSource", "CurveFreeAction", "CurveInvariantChange", "CurveFreeRegular", "CurvePairAlgebra", "CurvePairSpace", "CurveMinTable", "CurveMinGraph", "CurveMinRoots", "CurveMinCover", "CurveMinCriterion", "CurveMinAction", "CurveMinPinned", "CurveMinTwist", "CurveDiagramEdges", "CurveRegularAffine", "CurveWeylFibre", "CurveFullFibre", "CurveRegularPairs", "CurveZeroPower", "CurveDifferentials", "CurveCanonicalPower", "CurveFrameRestriction", "CurveLocalFrame", "CurveFrameAtlas", "CurveHomogeneous", "CurveTorsorGraph", "CurveAtlasEquiv", "CurveConstruction", "CurveCases", "CurveMinIntegral", "CurveMinNatural", "CurveMinLift", "CurveMinRelation", "CurveMinActual", "CurveRelabel", "CurveIntegralQuotient", "CurveWeilField", "CurveWeilEvaluation", "CurveWeilNegative", "CurveWeilSource", "CurveIntegralRead", "CurveExact", "CurveIntegralExact", "CurveWeilAt", "CurveMinSpan", "CurveWeilOrdinary", "CurveControlExamples", "CurveNormalSections", "CurveNormalChart", "CurveNormalModel", "CurveNormalOpen", "CurveNormalSmooth", "CurveCompactify", "CurveNormalConnected", "CurveQuotientSmooth", "CurveQuotientProper", "CurvePairFinite", "CurvePairModel", "CurveOpenConstruction", "CurveInvariantGrade", "CurveDilation", "CurveWeightedChange", "CurvePairTransition", "CurvePairSymmetry", "CurvePairGlue", "CurvePairGlobal", "CurvePairAction", "CurvePairCoords", "CurvePairRestriction", "CurvePairInterface", "CurvePairLinear", "CurvePairProducts", "CurvePairForms", "CurvePairFamilies", "CurveFrameRatio", "CurveHitSection", "CurveHitAction", "CurveHitCocycle", "CurveHitDisc", "CurveHitRegular", "CurveHitCenters", "CurveHitSource", "CurveHitCases", "CurveAdjoint", "CurveChevalley", "CurveInterpolation", "CurveSlice", "CurveSliceAction", "CurveSliceWeight", "CurveHitComponent", "CurveSliceSection", "CurveSliceDisc", "CurveHitTensor", "CurveHitTensorMap", "CurveHitDifferential", "CurveHitComponentEquiv", "CurveHitGlue", "CurveHitAtlasEquiv", "CurveHitTensorChecks", "CurveKostant", "CurveKostantInverse", "CurveKostantGlue", "CurveHitchin", "CurveHitchinCases", "CurveHitBasis", "CurveHitGraded", "CurveWeilAtPoint", "CurveAllParameters", "CurveSameModel", "CurveSameRoot", "CurveMarkedModel", "CurveDirectCover", "CurveDirectSource", "CurveLieGrade", "CurvePinning", "CurvePrincipalAction", "CurvePrincipalDiagram", "CurvePrincipalSpace", "CurvePrincipalPieces", "CurvePrincipalSlice", "CurvePrincipalPoint", "CurvePrincipalFrame", "CurvePrincipalDiamond", "CurvePrincipalCases", "CurveSquareChange", "CurveWithChart", "CurveBothSigns", "CurveHitAssociated", "CurveHitTwist", "CurveHitTwistEquiv", "CurveHitAssociatedGlue", "CurveHitTwistGlue", "CurveHitTwistLinear", "CurveHitAssociatedBasis", "CurveHitAssociatedGraded", "CurvePrincipalAssociated", "CurveHitReverseCheck", "CurveLieIdentification", "CurvePrincipalTriple", "CurveLieTensor", "CurveWeilChange", "CurveIntegralOrders", "CurveWeilSpecialization", "CurveAnySign", "CurveRootHeight", "CurveStalkIndex", "CurveStalkLabels", "CurveStalkRoot", "CurveStalkBranch", "CurveStalkObstruction", "CurveHeightTable", "CurveRootTransport", "CurveEtaleUnique", "CurveEtaleChoice", "CurveEtaleFactor", "CurveSignDependence", "CurveWeilMove", "CurveWeilParameter", "CurveProjectionSwap", "CurveOverChoice", "CurveCompatibleCover", "CurvePrescribed", "CurvePrescribedMap", "CurvePrincipalEF", "CurvePrincipalComplement", "CurvePrincipalMultiplicity", "CurveRootComparison", "CurveRootDirect", "CurveStalkNonSquare", "CurveEtaleSplit", "CurveEtaleTranslate", "CurveAllSheets", "CurveReadGerm", "CurvePairGerm", "CurvePairExtension", "CurvePairValues", "CurvePrincipalKernel", "CurveGeckBasis", "CurveAllModels", "CurvePrincipalModels", "CurveFormalValues", "CurvePairRealization", "PhaseOne", "PhaseOneWeights"]
 
 [leanOptions]
 autoImplicit = false
@@ -42,3 +42,1185 @@ name = "LocalPoints"
 
 [[lean_lib]]
 name = "Unramified"
+
+[[lean_lib]]
+name = "FibreQuotient"
+
+[[lean_lib]]
+name = "GenericSheets"
+
+[[lean_lib]]
+name = "DiscInvariants"
+
+[[lean_lib]]
+name = "LocalFactors"
+
+[[lean_lib]]
+name = "SheetOrders"
+
+[[lean_lib]]
+name = "IntegralOrders"
+
+[[lean_lib]]
+name = "ProductPlace"
+
+[[lean_lib]]
+name = "Nonbranch"
+
+[[lean_lib]]
+name = "SheetSplit"
+
+[[lean_lib]]
+name = "WeilPoints"
+
+[[lean_lib]]
+name = "WeilChart"
+
+[[lean_lib]]
+name = "CanonicalSource"
+
+[[lean_lib]]
+name = "AffineSource"
+
+[[lean_lib]]
+name = "NonbranchAffine"
+
+[[lean_lib]]
+name = "PuncturedProduct"
+
+[[lean_lib]]
+name = "CompletionCRT"
+
+[[lean_lib]]
+name = "CompletionTensor"
+
+[[lean_lib]]
+name = "CompletedFibre"
+
+[[lean_lib]]
+name = "InertiaLift"
+
+[[lean_lib]]
+name = "CompletedOrder"
+
+[[lean_lib]]
+name = "CompletedSource"
+
+[[lean_lib]]
+name = "FormalMap"
+
+[[lean_lib]]
+name = "CurveIndex"
+
+[[lean_lib]]
+name = "CurveDisc"
+
+[[lean_lib]]
+name = "FixedParameter"
+
+[[lean_lib]]
+name = "CurvePullback"
+
+[[lean_lib]]
+name = "CurveCoordinates"
+
+[[lean_lib]]
+name = "CurveParameter"
+
+[[lean_lib]]
+name = "CurveQuotient"
+
+[[lean_lib]]
+name = "CurveQuotientIndex"
+
+[[lean_lib]]
+name = "CurveBase"
+
+[[lean_lib]]
+name = "CurveTowers"
+
+[[lean_lib]]
+name = "CurveWeilBase"
+
+[[lean_lib]]
+name = "CurveWeilUniversal"
+
+[[lean_lib]]
+name = "CurveWeil"
+
+[[lean_lib]]
+name = "CurveFormal"
+
+[[lean_lib]]
+name = "CurveModel"
+
+[[lean_lib]]
+name = "CurveSource"
+
+[[lean_lib]]
+name = "CurveComparison"
+
+[[lean_lib]]
+name = "CurveScheme"
+
+[[lean_lib]]
+name = "CurveSchemeCover"
+
+[[lean_lib]]
+name = "CurveSchemeStalk"
+
+[[lean_lib]]
+name = "CurveSchemeFibre"
+
+[[lean_lib]]
+name = "CurveSchemeParameter"
+
+[[lean_lib]]
+name = "CurveSchemeAction"
+
+[[lean_lib]]
+name = "CurveSchemeSmooth"
+
+[[lean_lib]]
+name = "CurveGeneric"
+
+[[lean_lib]]
+name = "CurveGenericFibre"
+
+[[lean_lib]]
+name = "CurveGenericScheme"
+
+[[lean_lib]]
+name = "CurveSchemeDegree"
+
+[[lean_lib]]
+name = "CurveSchemeMap"
+
+[[lean_lib]]
+name = "CurveSchemeChart"
+
+[[lean_lib]]
+name = "CurveCover"
+
+[[lean_lib]]
+name = "CurveSchemeComparison"
+
+[[lean_lib]]
+name = "CurveSmoothLocal"
+
+[[lean_lib]]
+name = "CurveConnected"
+
+[[lean_lib]]
+name = "CurveProjective"
+
+[[lean_lib]]
+name = "CurveOpenModel"
+
+[[lean_lib]]
+name = "CurveExtendSections"
+
+[[lean_lib]]
+name = "CurveExtendMap"
+
+[[lean_lib]]
+name = "CurveExtend"
+
+[[lean_lib]]
+name = "CurveExtendOpen"
+
+[[lean_lib]]
+name = "CurveRegularModel"
+
+[[lean_lib]]
+name = "CurveTestFunction"
+
+[[lean_lib]]
+name = "CurveTransport"
+
+[[lean_lib]]
+name = "CurveSpec"
+
+[[lean_lib]]
+name = "CurveSpecStalk"
+
+[[lean_lib]]
+name = "CurveSpecFormal"
+
+[[lean_lib]]
+name = "CurveSpecOpen"
+
+[[lean_lib]]
+name = "CurveSpecChart"
+
+[[lean_lib]]
+name = "CurveSpecCover"
+
+[[lean_lib]]
+name = "CurveStalkTransport"
+
+[[lean_lib]]
+name = "CurveInvariantAway"
+
+[[lean_lib]]
+name = "CurveTensor"
+
+[[lean_lib]]
+name = "CurveTensorScheme"
+
+[[lean_lib]]
+name = "CurveTensorChart"
+
+[[lean_lib]]
+name = "CurveTensorModel"
+
+[[lean_lib]]
+name = "CurveQuotientDiagram"
+
+[[lean_lib]]
+name = "CurveQuotientGlue"
+
+[[lean_lib]]
+name = "CurveQuotientLabel"
+
+[[lean_lib]]
+name = "CurveQuotientFinite"
+
+[[lean_lib]]
+name = "CurveFibrePoints"
+
+[[lean_lib]]
+name = "CurveQuotientPoints"
+
+[[lean_lib]]
+name = "CurveQuotientDescAffine"
+
+[[lean_lib]]
+name = "CurveQuotientDescChart"
+
+[[lean_lib]]
+name = "CurveQuotientDesc"
+
+[[lean_lib]]
+name = "CurveQuotientFormal"
+
+[[lean_lib]]
+name = "CurveQuotientMove"
+
+[[lean_lib]]
+name = "CurveProjection"
+
+[[lean_lib]]
+name = "CurveQuotientStalk"
+
+[[lean_lib]]
+name = "CurveQuotientChart"
+
+[[lean_lib]]
+name = "CurveQuotientLocal"
+
+[[lean_lib]]
+name = "CurveQuotientTest"
+
+[[lean_lib]]
+name = "CurveWeights"
+
+[[lean_lib]]
+name = "CurveCounts"
+
+[[lean_lib]]
+name = "CurveGeometric"
+
+[[lean_lib]]
+name = "CurveSupport"
+
+[[lean_lib]]
+name = "CurveDivisors"
+
+[[lean_lib]]
+name = "CurveCoequalizer"
+
+[[lean_lib]]
+name = "CurveSanity"
+
+[[lean_lib]]
+name = "CurveTube"
+
+[[lean_lib]]
+name = "CurveGlobalField"
+
+[[lean_lib]]
+name = "CurveGlobalSplit"
+
+[[lean_lib]]
+name = "CurveGlobal"
+
+[[lean_lib]]
+name = "CurveMeromorphic"
+
+[[lean_lib]]
+name = "CurveOrders"
+
+[[lean_lib]]
+name = "CurveRead"
+
+[[lean_lib]]
+name = "CurveValues"
+
+[[lean_lib]]
+name = "CurveValuation"
+
+[[lean_lib]]
+name = "CurveRealization"
+
+[[lean_lib]]
+name = "CurvePresent"
+
+[[lean_lib]]
+name = "CurvePuncture"
+
+[[lean_lib]]
+name = "CurveInvert"
+
+[[lean_lib]]
+name = "CurveExamples"
+
+[[lean_lib]]
+name = "CurveChecks"
+
+[[lean_lib]]
+name = "CurveCanonical"
+
+[[lean_lib]]
+name = "CurveIdentify"
+
+[[lean_lib]]
+name = "CurveDenseModel"
+
+[[lean_lib]]
+name = "CurveLaurentMap"
+
+[[lean_lib]]
+name = "CurveTensorGerm"
+
+[[lean_lib]]
+name = "CurveChange"
+
+[[lean_lib]]
+name = "CurveMeromorphicMove"
+
+[[lean_lib]]
+name = "CurveUnits"
+
+[[lean_lib]]
+name = "CurveResult"
+
+[[lean_lib]]
+name = "CurveDenseDimension"
+
+[[lean_lib]]
+name = "CurveExtendProper"
+
+[[lean_lib]]
+name = "CurveModelProjection"
+
+[[lean_lib]]
+name = "CurveModelOpen"
+
+[[lean_lib]]
+name = "CurveBoundary"
+
+[[lean_lib]]
+name = "CurveCompatibility"
+
+[[lean_lib]]
+name = "CurveMissingPoint"
+
+[[lean_lib]]
+name = "CurveFromOpen"
+
+[[lean_lib]]
+name = "CurveGenericPoint"
+
+[[lean_lib]]
+name = "CurveOpenPoint"
+
+[[lean_lib]]
+name = "CurvePointsOver"
+
+[[lean_lib]]
+name = "CurveReflection"
+
+[[lean_lib]]
+name = "CurveIntegralLift"
+
+[[lean_lib]]
+name = "CurveMonodromy"
+
+[[lean_lib]]
+name = "CurveRecover"
+
+[[lean_lib]]
+name = "CurvePointChart"
+
+[[lean_lib]]
+name = "CurveExpansionRigid"
+
+[[lean_lib]]
+name = "CurveSchemePoint"
+
+[[lean_lib]]
+name = "CurveFieldPoint"
+
+[[lean_lib]]
+name = "CurveGenericArrow"
+
+[[lean_lib]]
+name = "CurvePointReturn"
+
+[[lean_lib]]
+name = "CurveGaloisPoint"
+
+[[lean_lib]]
+name = "CurveQuadraticExtension"
+
+[[lean_lib]]
+name = "CurveGaloisLabels"
+
+[[lean_lib]]
+name = "CurveCameralDescent"
+
+[[lean_lib]]
+name = "CurveDiagram"
+
+[[lean_lib]]
+name = "CurveGenerators"
+
+[[lean_lib]]
+name = "CurveWeyl"
+
+[[lean_lib]]
+name = "CurveConjugation"
+
+[[lean_lib]]
+name = "CurveLocalReflection"
+
+[[lean_lib]]
+name = "CurveBranchInput"
+
+[[lean_lib]]
+name = "CurveAtPoint"
+
+[[lean_lib]]
+name = "CurveFromRegular"
+
+[[lean_lib]]
+name = "CurveOneGeneric"
+
+[[lean_lib]]
+name = "CurveTameParameter"
+
+[[lean_lib]]
+name = "CurveDiscDeck"
+
+[[lean_lib]]
+name = "CurveRotation"
+
+[[lean_lib]]
+name = "CurveRootCycle"
+
+[[lean_lib]]
+name = "CurveRootSigns"
+
+[[lean_lib]]
+name = "CurveRootWall"
+
+[[lean_lib]]
+name = "CurveRootAverage"
+
+[[lean_lib]]
+name = "CurveCartan"
+
+[[lean_lib]]
+name = "CurveDiscriminant"
+
+[[lean_lib]]
+name = "CurveRootPair"
+
+[[lean_lib]]
+name = "CurveCartanOpen"
+
+[[lean_lib]]
+name = "CurveRootLattice"
+
+[[lean_lib]]
+name = "CurveRootGroup"
+
+[[lean_lib]]
+name = "CurveRootWord"
+
+[[lean_lib]]
+name = "CurveRootChamber"
+
+[[lean_lib]]
+name = "CurveRootFree"
+
+[[lean_lib]]
+name = "CurveComponent"
+
+[[lean_lib]]
+name = "CurveComponentConnect"
+
+[[lean_lib]]
+name = "CurveComponentModel"
+
+[[lean_lib]]
+name = "CurveProperUnit"
+
+[[lean_lib]]
+name = "CurveRootVanish"
+
+[[lean_lib]]
+name = "CurveGenericSection"
+
+[[lean_lib]]
+name = "CurveCartanFrame"
+
+[[lean_lib]]
+name = "CurveCartanRead"
+
+[[lean_lib]]
+name = "CurveComponentRoot"
+
+[[lean_lib]]
+name = "CurveAtlas"
+
+[[lean_lib]]
+name = "CurveAtlasZero"
+
+[[lean_lib]]
+name = "CurveAuxiliary"
+
+[[lean_lib]]
+name = "CurveAtlasRoot"
+
+[[lean_lib]]
+name = "CurveAtlasConnected"
+
+[[lean_lib]]
+name = "CurveOddUnit"
+
+[[lean_lib]]
+name = "CurveRootParameter"
+
+[[lean_lib]]
+name = "CurveAtlasParameter"
+
+[[lean_lib]]
+name = "CurveAtlasSource"
+
+[[lean_lib]]
+name = "CurveWeylImage"
+
+[[lean_lib]]
+name = "CurveDiagramGroup"
+
+[[lean_lib]]
+name = "CurveCartanAlgebra"
+
+[[lean_lib]]
+name = "CurveCartanDisc"
+
+[[lean_lib]]
+name = "CurveDiagramPull"
+
+[[lean_lib]]
+name = "CurveDiagramDescend"
+
+[[lean_lib]]
+name = "CurveCartanTensor"
+
+[[lean_lib]]
+name = "CurveJoint"
+
+[[lean_lib]]
+name = "CurveCartanSection"
+
+[[lean_lib]]
+name = "CurveTwistedFrame"
+
+[[lean_lib]]
+name = "CurveTwistedAtlas"
+
+[[lean_lib]]
+name = "CurvePairs"
+
+[[lean_lib]]
+name = "CurveRootConjugate"
+
+[[lean_lib]]
+name = "CurveChosenPoint"
+
+[[lean_lib]]
+name = "CurveTwistedMove"
+
+[[lean_lib]]
+name = "CurveCanonicalForms"
+
+[[lean_lib]]
+name = "CurveSquareOver"
+
+[[lean_lib]]
+name = "CurveChosenSource"
+
+[[lean_lib]]
+name = "CurveFreeAction"
+
+[[lean_lib]]
+name = "CurveInvariantChange"
+
+[[lean_lib]]
+name = "CurveFreeRegular"
+
+[[lean_lib]]
+name = "CurvePairAlgebra"
+
+[[lean_lib]]
+name = "CurvePairSpace"
+
+[[lean_lib]]
+name = "CurveMinTable"
+
+[[lean_lib]]
+name = "CurveMinGraph"
+
+[[lean_lib]]
+name = "CurveMinRoots"
+
+[[lean_lib]]
+name = "CurveMinCover"
+
+[[lean_lib]]
+name = "CurveMinCriterion"
+
+[[lean_lib]]
+name = "CurveMinAction"
+
+[[lean_lib]]
+name = "CurveMinPinned"
+
+[[lean_lib]]
+name = "CurveMinTwist"
+
+[[lean_lib]]
+name = "CurveDiagramEdges"
+
+[[lean_lib]]
+name = "CurveRegularAffine"
+
+[[lean_lib]]
+name = "CurveWeylFibre"
+
+[[lean_lib]]
+name = "CurveFullFibre"
+
+[[lean_lib]]
+name = "CurveRegularPairs"
+
+[[lean_lib]]
+name = "CurveZeroPower"
+
+[[lean_lib]]
+name = "CurveDifferentials"
+
+[[lean_lib]]
+name = "CurveCanonicalPower"
+
+[[lean_lib]]
+name = "CurveFrameRestriction"
+
+[[lean_lib]]
+name = "CurveLocalFrame"
+
+[[lean_lib]]
+name = "CurveFrameAtlas"
+
+[[lean_lib]]
+name = "CurveHomogeneous"
+
+[[lean_lib]]
+name = "CurveTorsorGraph"
+
+[[lean_lib]]
+name = "CurveAtlasEquiv"
+
+[[lean_lib]]
+name = "CurveConstruction"
+
+[[lean_lib]]
+name = "CurveCases"
+
+[[lean_lib]]
+name = "CurveMinIntegral"
+
+[[lean_lib]]
+name = "CurveMinNatural"
+
+[[lean_lib]]
+name = "CurveMinLift"
+
+[[lean_lib]]
+name = "CurveMinRelation"
+
+[[lean_lib]]
+name = "CurveMinActual"
+
+[[lean_lib]]
+name = "CurveRelabel"
+
+[[lean_lib]]
+name = "CurveIntegralQuotient"
+
+[[lean_lib]]
+name = "CurveWeilField"
+
+[[lean_lib]]
+name = "CurveWeilEvaluation"
+
+[[lean_lib]]
+name = "CurveWeilNegative"
+
+[[lean_lib]]
+name = "CurveWeilSource"
+
+[[lean_lib]]
+name = "CurveIntegralRead"
+
+[[lean_lib]]
+name = "CurveExact"
+
+[[lean_lib]]
+name = "CurveIntegralExact"
+
+[[lean_lib]]
+name = "CurveWeilAt"
+
+[[lean_lib]]
+name = "CurveMinSpan"
+
+[[lean_lib]]
+name = "CurveWeilOrdinary"
+
+[[lean_lib]]
+name = "CurveControlExamples"
+
+[[lean_lib]]
+name = "CurveNormalSections"
+
+[[lean_lib]]
+name = "CurveNormalChart"
+
+[[lean_lib]]
+name = "CurveNormalModel"
+
+[[lean_lib]]
+name = "CurveNormalOpen"
+
+[[lean_lib]]
+name = "CurveNormalSmooth"
+
+[[lean_lib]]
+name = "CurveCompactify"
+
+[[lean_lib]]
+name = "CurveNormalConnected"
+
+[[lean_lib]]
+name = "CurveQuotientSmooth"
+
+[[lean_lib]]
+name = "CurveQuotientProper"
+
+[[lean_lib]]
+name = "CurvePairFinite"
+
+[[lean_lib]]
+name = "CurvePairModel"
+
+[[lean_lib]]
+name = "CurveOpenConstruction"
+
+[[lean_lib]]
+name = "CurveInvariantGrade"
+
+[[lean_lib]]
+name = "CurveDilation"
+
+[[lean_lib]]
+name = "CurveWeightedChange"
+
+[[lean_lib]]
+name = "CurvePairTransition"
+
+[[lean_lib]]
+name = "CurvePairSymmetry"
+
+[[lean_lib]]
+name = "CurvePairGlue"
+
+[[lean_lib]]
+name = "CurvePairGlobal"
+
+[[lean_lib]]
+name = "CurvePairAction"
+
+[[lean_lib]]
+name = "CurvePairCoords"
+
+[[lean_lib]]
+name = "CurvePairRestriction"
+
+[[lean_lib]]
+name = "CurvePairInterface"
+
+[[lean_lib]]
+name = "CurvePairLinear"
+
+[[lean_lib]]
+name = "CurvePairProducts"
+
+[[lean_lib]]
+name = "CurvePairForms"
+
+[[lean_lib]]
+name = "CurvePairFamilies"
+
+[[lean_lib]]
+name = "CurveFrameRatio"
+
+[[lean_lib]]
+name = "CurveHitSection"
+
+[[lean_lib]]
+name = "CurveHitAction"
+
+[[lean_lib]]
+name = "CurveHitCocycle"
+
+[[lean_lib]]
+name = "CurveHitDisc"
+
+[[lean_lib]]
+name = "CurveHitRegular"
+
+[[lean_lib]]
+name = "CurveHitCenters"
+
+[[lean_lib]]
+name = "CurveHitSource"
+
+[[lean_lib]]
+name = "CurveHitCases"
+
+[[lean_lib]]
+name = "CurveAdjoint"
+
+[[lean_lib]]
+name = "CurveChevalley"
+
+[[lean_lib]]
+name = "CurveInterpolation"
+
+[[lean_lib]]
+name = "CurveSlice"
+
+[[lean_lib]]
+name = "CurveSliceAction"
+
+[[lean_lib]]
+name = "CurveSliceWeight"
+
+[[lean_lib]]
+name = "CurveHitComponent"
+
+[[lean_lib]]
+name = "CurveSliceSection"
+
+[[lean_lib]]
+name = "CurveSliceDisc"
+
+[[lean_lib]]
+name = "CurveHitTensor"
+
+[[lean_lib]]
+name = "CurveHitTensorMap"
+
+[[lean_lib]]
+name = "CurveHitDifferential"
+
+[[lean_lib]]
+name = "CurveHitComponentEquiv"
+
+[[lean_lib]]
+name = "CurveHitGlue"
+
+[[lean_lib]]
+name = "CurveHitAtlasEquiv"
+
+[[lean_lib]]
+name = "CurveHitTensorChecks"
+
+[[lean_lib]]
+name = "CurveKostant"
+
+[[lean_lib]]
+name = "CurveKostantInverse"
+
+[[lean_lib]]
+name = "CurveKostantGlue"
+
+[[lean_lib]]
+name = "CurveHitchin"
+
+[[lean_lib]]
+name = "CurveHitchinCases"
+
+[[lean_lib]]
+name = "CurveHitBasis"
+
+[[lean_lib]]
+name = "CurveHitGraded"
+
+[[lean_lib]]
+name = "CurveWeilAtPoint"
+
+[[lean_lib]]
+name = "CurveAllParameters"
+
+[[lean_lib]]
+name = "CurveSameModel"
+
+[[lean_lib]]
+name = "CurveSameRoot"
+
+[[lean_lib]]
+name = "CurveMarkedModel"
+
+[[lean_lib]]
+name = "CurveDirectCover"
+
+[[lean_lib]]
+name = "CurveDirectSource"
+
+[[lean_lib]]
+name = "CurveLieGrade"
+
+[[lean_lib]]
+name = "CurvePinning"
+
+[[lean_lib]]
+name = "CurvePrincipalAction"
+
+[[lean_lib]]
+name = "CurvePrincipalDiagram"
+
+[[lean_lib]]
+name = "CurvePrincipalSpace"
+
+[[lean_lib]]
+name = "CurvePrincipalPieces"
+
+[[lean_lib]]
+name = "CurvePrincipalSlice"
+
+[[lean_lib]]
+name = "CurvePrincipalPoint"
+
+[[lean_lib]]
+name = "CurvePrincipalFrame"
+
+[[lean_lib]]
+name = "CurvePrincipalDiamond"
+
+[[lean_lib]]
+name = "CurvePrincipalCases"
+
+[[lean_lib]]
+name = "CurveSquareChange"
+
+[[lean_lib]]
+name = "CurveWithChart"
+
+[[lean_lib]]
+name = "CurveBothSigns"
+
+[[lean_lib]]
+name = "CurveHitAssociated"
+
+[[lean_lib]]
+name = "CurveHitTwist"
+
+[[lean_lib]]
+name = "CurveHitTwistEquiv"
+
+[[lean_lib]]
+name = "CurveHitAssociatedGlue"
+
+[[lean_lib]]
+name = "CurveHitTwistGlue"
+
+[[lean_lib]]
+name = "CurveHitTwistLinear"
+
+[[lean_lib]]
+name = "CurveHitAssociatedBasis"
+
+[[lean_lib]]
+name = "CurveHitAssociatedGraded"
+
+[[lean_lib]]
+name = "CurvePrincipalAssociated"
+
+[[lean_lib]]
+name = "CurveHitReverseCheck"
+
+[[lean_lib]]
+name = "CurveLieIdentification"
+
+[[lean_lib]]
+name = "CurvePrincipalTriple"
+
+[[lean_lib]]
+name = "CurveLieTensor"
+
+[[lean_lib]]
+name = "CurveWeilChange"
+
+[[lean_lib]]
+name = "CurveIntegralOrders"
+
+[[lean_lib]]
+name = "CurveWeilSpecialization"
+
+[[lean_lib]]
+name = "CurveAnySign"
+
+[[lean_lib]]
+name = "CurveRootHeight"
+
+[[lean_lib]]
+name = "CurveStalkIndex"
+
+[[lean_lib]]
+name = "CurveStalkLabels"
+
+[[lean_lib]]
+name = "CurveStalkRoot"
+
+[[lean_lib]]
+name = "CurveStalkBranch"
+
+[[lean_lib]]
+name = "CurveStalkObstruction"
+
+[[lean_lib]]
+name = "CurveHeightTable"
+
+[[lean_lib]]
+name = "CurveRootTransport"
+
+[[lean_lib]]
+name = "CurveEtaleUnique"
+
+[[lean_lib]]
+name = "CurveEtaleChoice"
+
+[[lean_lib]]
+name = "CurveEtaleFactor"
+
+[[lean_lib]]
+name = "CurveSignDependence"
+
+[[lean_lib]]
+name = "CurveWeilMove"
+
+[[lean_lib]]
+name = "CurveWeilParameter"
+
+[[lean_lib]]
+name = "CurveProjectionSwap"
+
+[[lean_lib]]
+name = "CurveOverChoice"
+
+[[lean_lib]]
+name = "CurveCompatibleCover"
+
+[[lean_lib]]
+name = "CurvePrescribed"
+
+[[lean_lib]]
+name = "CurvePrescribedMap"
+
+[[lean_lib]]
+name = "CurvePrincipalEF"
+
+[[lean_lib]]
+name = "CurvePrincipalComplement"
+
+[[lean_lib]]
+name = "CurvePrincipalMultiplicity"
+
+[[lean_lib]]
+name = "CurveRootComparison"
+
+[[lean_lib]]
+name = "CurveRootDirect"
+
+[[lean_lib]]
+name = "CurveStalkNonSquare"
+
+[[lean_lib]]
+name = "CurveEtaleSplit"
+
+[[lean_lib]]
+name = "CurveEtaleTranslate"
+
+[[lean_lib]]
+name = "CurveAllSheets"
+
+[[lean_lib]]
+name = "CurveReadGerm"
+
+[[lean_lib]]
+name = "CurvePairGerm"
+
+[[lean_lib]]
+name = "CurvePairExtension"
+
+[[lean_lib]]
+name = "CurvePairValues"
+
+[[lean_lib]]
+name = "CurvePrincipalKernel"
+
+[[lean_lib]]
+name = "CurveGeckBasis"
+
+[[lean_lib]]
+name = "CurveAllModels"
+
+[[lean_lib]]
+name = "CurvePrincipalModels"
+
+[[lean_lib]]
+name = "CurveFormalValues"
+
+[[lean_lib]]
+name = "CurvePairRealization"
+
+[[lean_lib]]
+name = "PhaseOne"
+
+[[lean_lib]]
+name = "PhaseOneWeights"

@@ -1,0 +1,258 @@
+efa988c5f5c57a76c3933d6c75c76c8ff7c0c5f06fc903de3a36f44ec6c6ce94 ../checks/phase1.sha256 (413 files checked)
+e797d165ed2400df54c17e6116e0cb040c0a405fff5df892c4293a78b082fbb4 ../Phase2/target.sha256 (31 files checked)
+1ac74dc97db520ec9bf744bdd720e76b171af51bb179cf9d811f6af389f05943  checks/ActualSwap.lean
+664e2887885aa68ba2805f1bd3dd7688f5c1f9f0b4857d2ed01a2d33eae8a661  checks/Correction.lean
+d3c03739d8b525b8d715e24888d6c86b54afa50ca402d75809ddb4862807f670  checks/UseFibre.lean
+d86f812c75b157d5d093af4290c0f07a7ccf139ba9d50516c6eb307f6bdcf002  checks/verify_examples.py
+$ lean -DautoImplicit=false -DrelaxedAutoImplicit=false -DwarningAsError=true -R checks -o .lake/usage/Correction.olean checks/Correction.lean
+$ lean -DautoImplicit=false -DrelaxedAutoImplicit=false -DwarningAsError=true -R checks -o .lake/usage/UseFibre.olean checks/UseFibre.lean
+$ lean -DautoImplicit=false -DrelaxedAutoImplicit=false -DwarningAsError=true -R checks -o .lake/usage/ActualSwap.olean checks/ActualSwap.lean
+$ lean -DautoImplicit=false -DrelaxedAutoImplicit=false -DwarningAsError=true .lake/usage/AuditExamples.lean
+Liu1912.Cartan.Based.Xmin.correcting_pair {R M N : Type} [AddCommGroup M] [Module ℂ M] [AddCommGroup N] [Module ℂ N]
+  {P : RootPairing R ℂ M N} {B : P.Base} {n r : ℕ} [NeZero n] {k : ℤ} {ι : Fin r ≃ ↥B.support} {T : Liu1912.Table n r k}
+  [P.IsCrystallographic] [P.IsRootSystem] [Fintype R] [P.IsReduced] (c : Liu1912.Cartan.Based.Xmin.Numbered B ι T)
+  (h : T.Checked) (hl : T.LocalData) (a : R) : ∃ β u, P.pairingIn ℤ β a = -1 ∧ ↑u (P.rootSpanMem ℤ a) = 1
+'Liu1912.Cartan.Based.Xmin.correcting_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+Liu1912.Cartan.Based.Xmin.reflected_value {R M N : Type} [AddCommGroup M] [Module ℂ M] [AddCommGroup N] [Module ℂ N]
+  {P : RootPairing R ℂ M N} {Δ : Type} [Group Δ] (η : Δ →* P.Aut) {B : P.Base} [P.IsCrystallographic] (a : R)
+  (m : Liu1912.Words (Liu1912.Cartan.Based.Xmin.Integral P)) :
+  (Liu1912.Cartan.Based.Xmin.value P) m -
+      (Liu1912.Cartan.Based.Xmin.value P)
+        ((Liu1912.Cartan.Based.Xmin.translate η (Liu1912.Cartan.Based.mirror (Liu1912.Cartan.Based.embed η) a)) m) =
+    ((Liu1912.Cartan.Based.Xmin.value P) m) (P.rootSpanMem ℤ a) • P.coroot'In ℤ a
+'Liu1912.Cartan.Based.Xmin.reflected_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+Liu1912.Cartan.Based.Xmin.correct_lift {R M N : Type} [AddCommGroup M] [Module ℂ M] [AddCommGroup N] [Module ℂ N]
+  {P : RootPairing R ℂ M N} {Δ : Type} [Group Δ] (η : Δ →* P.Aut) {B : P.Base} {n r : ℕ} [NeZero n] {k : ℤ}
+  {ι : Fin r ≃ ↥B.support} {T : Liu1912.Table n r k} [P.IsCrystallographic] [P.IsRootSystem] [Fintype R] [P.IsReduced]
+  (c : Liu1912.Cartan.Based.Xmin.Numbered B ι T) (h : T.Checked) [Finite (Liu1912.Cartan.Based.GroupOf η)]
+  {X Y : AlgebraicGeometry.Scheme} (ρ : Liu1912.Cartan.Based.GroupOf η →* CategoryTheory.Aut Y) (f : Y ⟶ X)
+  [AlgebraicGeometry.IsAffineHom f]
+  (hf : ∀ (g : Liu1912.Cartan.Based.GroupOf η), CategoryTheory.CategoryStruct.comp (ρ g).asIso.hom f = f) (y : ↥Y)
+  (a : R) (hy : (ρ (Liu1912.Cartan.Based.mirror (Liu1912.Cartan.Based.embed η) a)).asIso.hom y = y) (hl : T.LocalData)
+  (spanP : Function.Surjective ⇑(Liu1912.Cartan.Based.Xmin.value P)) :
+  ∃ β u,
+    P.pairingIn ℤ β a = -1 ∧
+      ↑u (P.rootSpanMem ℤ a) = 1 ∧
+        have d :=
+          FreeAbelianGroup.of u -
+            (Liu1912.Cartan.Based.Xmin.translate η (Liu1912.Cartan.Based.mirror (Liu1912.Cartan.Based.embed η) a))
+              (FreeAbelianGroup.of u);
+        (Liu1912.Cartan.Based.Xmin.integralDivisor η c h ρ f hf y ⋯) d = 0 ∧
+          (Liu1912.Cartan.Based.Xmin.value P) d = P.coroot'In ℤ a ∧
+            ∀ {Q : Type} [inst : AddGroup Q]
+              (ψ : Liu1912.Words (Liu1912.CurveFibre.Points (Liu1912.CurveQuotient.toBase ρ f hf (Fin n)) (f y)) →+ Q)
+              (b : Liu1912.Branch T) (q : Q ≃+ b.Q Liu1912.Quadratic.disc),
+              Liu1912.Arrow.TraceFormula c h spanP (Liu1912.Cartan.Based.Xmin.integralDivisor η c h ρ f hf y ⋯) ψ η
+                  (Liu1912.Cartan.Based.mirror (Liu1912.Cartan.Based.embed η) a) b q →
+                ∀ (m : Liu1912.Words (Liu1912.Cartan.Based.Xmin.Integral P)),
+                  have z := -((Liu1912.Cartan.Based.Xmin.value P) m) (P.rootSpanMem ℤ β);
+                  (Liu1912.Cartan.Based.Xmin.integralDivisor η c h ρ f hf y ⋯) (m - z • d) =
+                      (Liu1912.Cartan.Based.Xmin.integralDivisor η c h ρ f hf y ⋯) m ∧
+                    (ψ ((Liu1912.Cartan.Based.Xmin.integralDivisor η c h ρ f hf y ⋯) m) = 0 ↔
+                        (Liu1912.Cartan.Based.Xmin.value P) (m - z • d) = 0) ∧
+                      (ψ ((Liu1912.Cartan.Based.Xmin.integralDivisor η c h ρ f hf y ⋯) m) = 0 →
+                          ((Liu1912.Cartan.Based.Xmin.value P) m) (P.rootSpanMem ℤ a) = z + z ∧
+                            (Liu1912.Cartan.Based.Xmin.value P) m = z • P.coroot'In ℤ a) ∧
+                        ∀ (k : ℤ), (Liu1912.Cartan.Based.Xmin.value P) (m - k • d) = 0 → k = z
+'Liu1912.Cartan.Based.Xmin.correct_lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+Liu1912.Cartan.Based.Xmin.kernel_from_trace {R M N : Type} [AddCommGroup M] [Module ℂ M] [AddCommGroup N] [Module ℂ N]
+  {P : RootPairing R ℂ M N} {Δ : Type} [Group Δ] (η : Δ →* P.Aut) {B : P.Base} {n r : ℕ} [NeZero n] {k : ℤ}
+  {ι : Fin r ≃ ↥B.support} {T : Liu1912.Table n r k} [P.IsCrystallographic] [P.IsRootSystem] [Fintype R] [P.IsReduced]
+  (c : Liu1912.Cartan.Based.Xmin.Numbered B ι T) (h : T.Checked) [Finite (Liu1912.Cartan.Based.GroupOf η)]
+  {X Y : AlgebraicGeometry.Scheme} (ρ : Liu1912.Cartan.Based.GroupOf η →* CategoryTheory.Aut Y) (f : Y ⟶ X)
+  [AlgebraicGeometry.IsAffineHom f]
+  (hf : ∀ (g : Liu1912.Cartan.Based.GroupOf η), CategoryTheory.CategoryStruct.comp (ρ g).asIso.hom f = f) (y : ↥Y)
+  (hl : T.LocalData) (spanP : Function.Surjective ⇑(Liu1912.Cartan.Based.Xmin.value P))
+  (branch : ∃ α, Liu1912.CurveScheme.ExactInertia ρ y (Liu1912.Cartan.Based.mirror (Liu1912.Cartan.Based.embed η) α))
+  (s : Liu1912.Cartan.Based.GroupOf η) (nontrivial : s ≠ 1) (inertia : Liu1912.CurveScheme.ExactInertia ρ y s)
+  {Q : Type} [AddGroup Q]
+  (ψ : Liu1912.Words (Liu1912.CurveFibre.Points (Liu1912.CurveQuotient.toBase ρ f hf (Fin n)) (f y)) →+ Q)
+  (b : Liu1912.Branch T) (q : Q ≃+ b.Q Liu1912.Quadratic.disc) :
+  Function.Surjective ⇑(Liu1912.Cartan.Based.Xmin.integralDivisor η c h ρ f hf y ⋯) →
+    Liu1912.Arrow.TraceFormula c h spanP (Liu1912.Cartan.Based.Xmin.integralDivisor η c h ρ f hf y ⋯) ψ η s b q →
+      ψ.ker =
+        AddSubgroup.map (Liu1912.Cartan.Based.Xmin.integralDivisor η c h ρ f hf y ⋯)
+          (Liu1912.Cartan.Based.Xmin.value P).ker
+'Liu1912.Cartan.Based.Xmin.kernel_from_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+Liu1912.Cartan.Based.Xmin.ordinary_parameter {R M N : Type} [AddCommGroup M] [Module ℂ M] [AddCommGroup N] [Module ℂ N]
+  {P : RootPairing R ℂ M N} {Δ : Type} [Group Δ] (η : Δ →* P.Aut) {B : P.Base} {n r : ℕ} [NeZero n] {k : ℤ}
+  {ι : Fin r ≃ ↥B.support} {T : Liu1912.Table n r k} [P.IsCrystallographic] [P.IsRootSystem] [Fintype R] [P.IsReduced]
+  (c : Liu1912.Cartan.Based.Xmin.Numbered B ι T) (h : T.Checked)
+  (he : ∃ δ, ∀ (j : Fin r), (↑(η δ)).indexEquiv ↑(ι j) = ↑(ι (T.perm j))) [Finite (Liu1912.Cartan.Based.GroupOf η)]
+  {X Y : AlgebraicGeometry.Scheme} [AlgebraicGeometry.IsIntegral X] [AlgebraicGeometry.IsIntegral Y]
+  (ρ : Liu1912.Cartan.Based.GroupOf η →* CategoryTheory.Aut Y) (f : Y ⟶ X) [AlgebraicGeometry.IsFinite f]
+  [AlgebraicGeometry.Surjective f]
+  (hf : ∀ (g : Liu1912.Cartan.Based.GroupOf η), CategoryTheory.CategoryStruct.comp (ρ g).asIso.hom f = f)
+  [Algebra ↑X.functionField ↑Y.functionField] {G A V : Type} [CommRing G] [HopfAlgebra (↑X.functionField) G]
+  [CommRing A] [HopfAlgebra (↑X.functionField) A] [Coalgebra.IsCocomm (↑X.functionField) A] [AddCommGroup V]
+  [Module (↑X.functionField) V] (C : Liu1912.Target.Centralizer (↑X.functionField) G A V)
+  (J : C.Normalization ↑Y.functionField ↥(P.rootSpan ℤ)) {S : Type} [CommRing S] [Algebra (↑X.functionField) S]
+  (W : Liu1912.Cartan.Based.Xmin.WeilModel η c h he ρ f hf S) (μ : A →ₐ[↑X.functionField] S)
+  (spanP : Function.Surjective ⇑(Liu1912.Cartan.Based.Xmin.value P)) (π : X ⟶ AlgebraicGeometry.Spec ↧ℂ)
+  [AlgebraicGeometry.LocallyOfFiniteType π] (y : ↥Y) (d : Liu1912.CurveScheme.completedAt (f y) ≃+* Liu1912.Quadratic.O)
+  (dc : Liu1912.CurveScheme.completedAt y ≃+* Liu1912.Quadratic.O)
+  (out : Liu1912.Cartan.Based.Xmin.OrdinaryConclusion η c h he ρ f hf C J W μ spanP π y d dc) {Ω : Type} [Field Ω]
+  [Algebra Liu1912.Quadratic.L Ω] (Bv : ValuationSubring Ω) :
+  Liu1912.Target.Dominates Bv →
+    ∀
+      (p :
+        Liu1912.CurveQuotient.Presentation ρ f hf (Fin n) y dc Liu1912.Quadratic.L
+          (TensorProduct (↑X.functionField) Liu1912.Quadratic.L
+            ↑(Liu1912.CurveQuotient.quotient ρ f hf (Fin n)).functionField)),
+      Liu1912.CurveGlobal.Generic f ρ hf y Liu1912.Quadratic.L dc p →
+        ∀
+          (w :
+            (z : Liu1912.CurveFibre.Points (Liu1912.CurveQuotient.toBase ρ f hf (Fin n)) (f y)) →
+              Liu1912.CurveScheme.completedAt ↑z ≃+* Liu1912.Quadratic.O),
+          ∃ ψ,
+            Liu1912.Arrow.Induced W μ C Bv p.e w ψ ∧
+              Function.Surjective ⇑ψ ∧
+                (∀ (d₀ : Liu1912.Words (Liu1912.CurveFibre.Points (Liu1912.CurveQuotient.toBase ρ f hf (Fin n)) (f y))),
+                    ψ d₀ = 0 ↔
+                      ∃ m,
+                        (Liu1912.Cartan.Based.Xmin.value P) m = 0 ∧
+                          (Liu1912.Cartan.Based.Xmin.integralDivisor η c h ρ f hf y ⋯) m = d₀) ∧
+                  (∀ (m : Liu1912.Words (Liu1912.Cartan.Based.Xmin.Integral P)),
+                      ψ ((Liu1912.Cartan.Based.Xmin.integralDivisor η c h ρ f hf y ⋯) m) = 0 ↔
+                        (Liu1912.Cartan.Based.Xmin.value P) m = 0) ∧
+                    (∀ (j : Fin n),
+                        ∃ a,
+                          Liu1912.CurveFibre.Test (Liu1912.CurveQuotient.toBase ρ f hf (Fin n))
+                            (Liu1912.CurveQuotient.atLabel ρ f hf y j) a) ∧
+                      ∀ (j : Fin n)
+                        (a : Liu1912.CurveFibre.Functions (Liu1912.CurveQuotient.toBase ρ f hf (Fin n)) (f y)),
+                        Liu1912.CurveFibre.Test (Liu1912.CurveQuotient.toBase ρ f hf (Fin n))
+                            (Liu1912.CurveQuotient.atLabel ρ f hf y j) a →
+                          ∃ q,
+                            p.e ↑(Liu1912.CurveGlobal.weilUnit W q) =
+                                (Liu1912.CurveFibre.regular (Liu1912.CurveQuotient.toBase ρ f hf (Fin n)) (f y)) a ∧
+                              ψ (FreeAbelianGroup.of (Liu1912.CurveQuotient.atLabel ρ f hf y j)) =
+                                  (C.classOf Liu1912.Quadratic.L Bv) (Liu1912.Arrow.image μ C q) ∧
+                                (∀ (i : Fin n),
+                                    ↑(Additive.toMul (Liu1912.Arrow.factor W p.σ q i)) =
+                                      (HahnSeries.ofPowerSeries ℤ ℂ) (dc ((Liu1912.CurveQuotient.read ρ f hf y i) a))) ∧
+                                  HahnSeries.order ↑(Additive.toMul (Liu1912.Arrow.factor W p.σ q j)) = 1 ∧
+                                    ∀ (i : Fin n), i ≠ j → ↑(Additive.toMul (Liu1912.Arrow.factor W p.σ q i)) = 1
+'Liu1912.Cartan.Based.Xmin.ordinary_parameter' depends on axioms: [propext, Classical.choice, Quot.sound]
+Liu1912.Cartan.Based.Xmin.branch_parameter {R M N : Type} [AddCommGroup M] [Module ℂ M] [AddCommGroup N] [Module ℂ N]
+  {P : RootPairing R ℂ M N} {Δ : Type} [Group Δ] (η : Δ →* P.Aut) {B : P.Base} {n r : ℕ} [NeZero n] {k : ℤ}
+  {ι : Fin r ≃ ↥B.support} {T : Liu1912.Table n r k} [P.IsCrystallographic] [P.IsRootSystem] [Fintype R] [P.IsReduced]
+  (c : Liu1912.Cartan.Based.Xmin.Numbered B ι T) (h : T.Checked)
+  (he : ∃ δ, ∀ (j : Fin r), (↑(η δ)).indexEquiv ↑(ι j) = ↑(ι (T.perm j))) [Finite (Liu1912.Cartan.Based.GroupOf η)]
+  {X Y : AlgebraicGeometry.Scheme} [AlgebraicGeometry.IsIntegral X] [AlgebraicGeometry.IsIntegral Y]
+  (ρ : Liu1912.Cartan.Based.GroupOf η →* CategoryTheory.Aut Y) (f : Y ⟶ X) [AlgebraicGeometry.IsFinite f]
+  [AlgebraicGeometry.Surjective f]
+  (hf : ∀ (g : Liu1912.Cartan.Based.GroupOf η), CategoryTheory.CategoryStruct.comp (ρ g).asIso.hom f = f)
+  [Algebra ↑X.functionField ↑Y.functionField] {G A V : Type} [CommRing G] [HopfAlgebra (↑X.functionField) G]
+  [CommRing A] [HopfAlgebra (↑X.functionField) A] [Coalgebra.IsCocomm (↑X.functionField) A] [AddCommGroup V]
+  [Module (↑X.functionField) V] (C : Liu1912.Target.Centralizer (↑X.functionField) G A V)
+  (J : C.Normalization ↑Y.functionField ↥(P.rootSpan ℤ)) {S : Type} [CommRing S] [Algebra (↑X.functionField) S]
+  (W : Liu1912.Cartan.Based.Xmin.WeilModel η c h he ρ f hf S) (μ : A →ₐ[↑X.functionField] S)
+  (spanP : Function.Surjective ⇑(Liu1912.Cartan.Based.Xmin.value P)) (π : X ⟶ AlgebraicGeometry.Spec ↧ℂ)
+  [AlgebraicGeometry.LocallyOfFiniteType π] (y : ↥Y) (d : Liu1912.CurveScheme.completedAt (f y) ≃+* Liu1912.Quadratic.O)
+  (dc : Liu1912.CurveScheme.completedAt y ≃+* Liu1912.Quadratic.O) (s : Liu1912.Cartan.Based.GroupOf η)
+  (b : Liu1912.Branch T) (hb : ∀ (j : Fin n), s • j = b.s j) (hl : T.LocalData)
+  (branch : ∃ α, Liu1912.CurveScheme.ExactInertia ρ y (Liu1912.Cartan.Based.mirror (Liu1912.Cartan.Based.embed η) α))
+  (hs : s ≠ 1) (inertia : Liu1912.CurveScheme.ExactInertia ρ y s)
+  (out : Liu1912.Cartan.Based.Xmin.BranchConclusion η c h he ρ f hf C J W μ spanP π y d dc s b hb) {Ω : Type} [Field Ω]
+  [Algebra Liu1912.Quadratic.L Ω] [Algebra Liu1912.Quadratic.K Ω]
+  [IsScalarTower Liu1912.Quadratic.K Liu1912.Quadratic.L Ω] (Bv : ValuationSubring Ω) :
+  Liu1912.Target.Dominates Bv →
+    ∀
+      (p :
+        Liu1912.CurveQuotient.Presentation ρ f hf (Fin n) y dc Liu1912.Quadratic.K
+          (TensorProduct (↑X.functionField) Liu1912.Quadratic.K
+            ↑(Liu1912.CurveQuotient.quotient ρ f hf (Fin n)).functionField)),
+      Liu1912.CurveGlobal.Generic f ρ hf y Liu1912.Quadratic.K dc p →
+        ∀
+          (w :
+            (z : Liu1912.CurveFibre.Points (Liu1912.CurveQuotient.toBase ρ f hf (Fin n)) (f y)) →
+              Liu1912.CurveScheme.completedAt ↑z ≃+* Liu1912.Quadratic.O),
+          ∃ ψ,
+            Liu1912.Arrow.Induced W μ C Bv p.e w ψ ∧
+              Function.Surjective ⇑ψ ∧
+                (∀ (d₀ : Liu1912.Words (Liu1912.CurveFibre.Points (Liu1912.CurveQuotient.toBase ρ f hf (Fin n)) (f y))),
+                    ψ d₀ = 0 ↔
+                      ∃ m,
+                        (Liu1912.Cartan.Based.Xmin.value P) m = 0 ∧
+                          (Liu1912.Cartan.Based.Xmin.integralDivisor η c h ρ f hf y ⋯) m = d₀) ∧
+                  (∀ (m : Liu1912.Words (Liu1912.Cartan.Based.Xmin.Integral P)),
+                      ψ ((Liu1912.Cartan.Based.Xmin.integralDivisor η c h ρ f hf y ⋯) m) = 0 ↔
+                        (Liu1912.Cartan.Based.Xmin.value P) m +
+                            (Liu1912.Cartan.Based.Xmin.value P) ((Liu1912.Cartan.Based.Xmin.translate η s) m) =
+                          0) ∧
+                    (∀ (j : Fin n),
+                        ∃ a,
+                          Liu1912.CurveFibre.Test (Liu1912.CurveQuotient.toBase ρ f hf (Fin n))
+                            (Liu1912.CurveQuotient.atLabel ρ f hf y j) a) ∧
+                      ∀ (j : Fin n)
+                        (a : Liu1912.CurveFibre.Functions (Liu1912.CurveQuotient.toBase ρ f hf (Fin n)) (f y)),
+                        Liu1912.CurveFibre.Test (Liu1912.CurveQuotient.toBase ρ f hf (Fin n))
+                            (Liu1912.CurveQuotient.atLabel ρ f hf y j) a →
+                          ∃ q,
+                            p.e ↑(Liu1912.CurveGlobal.weilUnit W q) =
+                                (Liu1912.CurveFibre.regular (Liu1912.CurveQuotient.toBase ρ f hf (Fin n)) (f y)) a ∧
+                              ψ (FreeAbelianGroup.of (Liu1912.CurveQuotient.atLabel ρ f hf y j)) =
+                                  (C.classOf Liu1912.Quadratic.K Bv) (Liu1912.Arrow.image μ C q) ∧
+                                (∀ (i : Fin n),
+                                    ↑(Additive.toMul (Liu1912.Arrow.factor W p.σ q i)) =
+                                      (HahnSeries.ofPowerSeries ℤ ℂ) (dc ((Liu1912.CurveQuotient.read ρ f hf y i) a))) ∧
+                                  (s • j = j →
+                                      HahnSeries.order ↑(Additive.toMul (Liu1912.Arrow.factor W p.σ q j)) = 2) ∧
+                                    (s • j ≠ j →
+                                        HahnSeries.order ↑(Additive.toMul (Liu1912.Arrow.factor W p.σ q j)) = 1 ∧
+                                          HahnSeries.order ↑(Additive.toMul (Liu1912.Arrow.factor W p.σ q (s • j))) =
+                                            1) ∧
+                                      ∀ (i : Fin n),
+                                        i ≠ j → i ≠ s • j → ↑(Additive.toMul (Liu1912.Arrow.factor W p.σ q i)) = 1
+'Liu1912.Cartan.Based.Xmin.branch_parameter' depends on axioms: [propext, Classical.choice, Quot.sound]
+Liu1912.Cartan.Based.Xmin.review_swap {R M N : Type} [AddCommGroup M] [Module ℂ M] [AddCommGroup N] [Module ℂ N]
+  {P : RootPairing R ℂ M N} {Δ : Type} [Group Δ] (η : Δ →* P.Aut) {B : P.Base} {n r : ℕ} [NeZero n] {k : ℤ}
+  {ι : Fin r ≃ ↥B.support} {T : Liu1912.Table n r k} [P.IsCrystallographic] [P.IsRootSystem] [Fintype R] [P.IsReduced]
+  (c : Liu1912.Cartan.Based.Xmin.Numbered B ι T) (h : T.Checked)
+  (he : ∃ δ, ∀ (j : Fin r), (↑(η δ)).indexEquiv ↑(ι j) = ↑(ι (T.perm j))) [Finite (Liu1912.Cartan.Based.GroupOf η)]
+  {X Y : AlgebraicGeometry.Scheme} [AlgebraicGeometry.IsIntegral X] [AlgebraicGeometry.IsIntegral Y]
+  (ρ : Liu1912.Cartan.Based.GroupOf η →* CategoryTheory.Aut Y) (f : Y ⟶ X) [AlgebraicGeometry.IsFinite f]
+  [AlgebraicGeometry.Surjective f]
+  (hf : ∀ (g : Liu1912.Cartan.Based.GroupOf η), CategoryTheory.CategoryStruct.comp (ρ g).asIso.hom f = f)
+  [Algebra ↑X.functionField ↑Y.functionField] {G A V : Type} [CommRing G] [HopfAlgebra (↑X.functionField) G]
+  [CommRing A] [HopfAlgebra (↑X.functionField) A] [Coalgebra.IsCocomm (↑X.functionField) A] [AddCommGroup V]
+  [Module (↑X.functionField) V] (C : Liu1912.Target.Centralizer (↑X.functionField) G A V)
+  (J : C.Normalization ↑Y.functionField ↥(P.rootSpan ℤ)) {S : Type} [CommRing S] [Algebra (↑X.functionField) S]
+  (W : Liu1912.Cartan.Based.Xmin.WeilModel η c h he ρ f hf S) (μ : A →ₐ[↑X.functionField] S)
+  (spanP : Function.Surjective ⇑(Liu1912.Cartan.Based.Xmin.value P)) (π : X ⟶ AlgebraicGeometry.Spec ↧ℂ)
+  [AlgebraicGeometry.LocallyOfFiniteType π] (y : ↥Y) (d : Liu1912.CurveScheme.completedAt (f y) ≃+* Liu1912.Quadratic.O)
+  (dc : Liu1912.CurveScheme.completedAt y ≃+* Liu1912.Quadratic.O) (s : Liu1912.Cartan.Based.GroupOf η)
+  (b : Liu1912.Branch T) (hb : ∀ (j : Fin n), s • j = b.s j) (simple : (i : Fin r) → Liu1912.Frame T (T.s i))
+  (H : Liu1912.Cartan.Based.Xmin.BranchConclusion η c h he ρ f hf C J W μ spanP π y d dc s b hb) :
+  ∃ D,
+    Liu1912.CurveGlobal.Generic f ρ hf y Liu1912.Quadratic.K dc D ∧
+      ∃ p q,
+        Liu1912.Arrow.image μ C p ≠ Liu1912.Arrow.image μ C q ∧
+          (∀
+              (w :
+                (z : Liu1912.CurveFibre.Points (Liu1912.CurveQuotient.toBase ρ f hf (Fin n)) (f y)) →
+                  Liu1912.CurveScheme.completedAt ↑z ≃+* Liu1912.Quadratic.O),
+              Liu1912.CurveFibre.valuation D.e w (Liu1912.CurveGlobal.weilUnit W p) =
+                Liu1912.CurveFibre.valuation D.e w (Liu1912.CurveGlobal.weilUnit W q)) ∧
+            ∀ {Ω : Type} [inst : Field Ω] [inst_1 : Algebra Liu1912.Quadratic.L Ω]
+              [inst_2 : Algebra Liu1912.Quadratic.K Ω] [IsScalarTower Liu1912.Quadratic.K Liu1912.Quadratic.L Ω]
+              (Bv : ValuationSubring Ω),
+              Liu1912.Target.Dominates Bv →
+                (C.classOf Liu1912.Quadratic.K Bv) (Liu1912.Arrow.image μ C p) =
+                  (C.classOf Liu1912.Quadratic.K Bv) (Liu1912.Arrow.image μ C q)
+'Liu1912.Cartan.Based.Xmin.review_swap' depends on axioms: [propext, Classical.choice, Quot.sound]
+AuditModule Correction 15
+AuditModule UseFibre 14
+AuditModule ActualSwap 19
+Counter({'theorem': 7})
+7 explicit declarations checked. 48 kernel constants audited with generated declarations.
+$ leanchecker --verbose Correction
+replaying Correction
+Correction replayed successfully.
+$ leanchecker --verbose UseFibre
+replaying UseFibre
+UseFibre replayed successfully.
+$ leanchecker --verbose ActualSwap
+replaying ActualSwap
+ActualSwap replayed successfully.

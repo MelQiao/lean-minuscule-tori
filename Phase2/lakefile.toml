@@ -1,0 +1,88 @@
+name = "liu1912_target"
+defaultTargets = ["TargetLattice", "TargetCharacters", "TargetOrder", "TargetPoints", "TargetQuotient", "TargetDeck", "TargetBaseChange", "TargetGeneric", "TargetTwist", "TargetCurve", "TargetCentralizer", "TargetGeometric", "TargetNormalized", "TargetLocal", "TargetAxis", "TargetBranch", "TargetOrdinaryAt", "TargetChange", "TargetResult", "TargetCharts", "TargetJoint", "PhaseTwo", "TargetLetter", "TargetAnchor", "TargetPsiLetter", "TargetDirection"]
+
+[leanOptions]
+autoImplicit = false
+relaxedAutoImplicit = false
+
+[[require]]
+name = "liu1912"
+path = ".."
+
+[[lean_lib]]
+name = "TargetLattice"
+
+[[lean_lib]]
+name = "TargetCharacters"
+
+[[lean_lib]]
+name = "TargetOrder"
+
+[[lean_lib]]
+name = "TargetPoints"
+
+[[lean_lib]]
+name = "TargetQuotient"
+
+[[lean_lib]]
+name = "TargetDeck"
+
+[[lean_lib]]
+name = "TargetBaseChange"
+
+[[lean_lib]]
+name = "TargetGeneric"
+
+[[lean_lib]]
+name = "TargetTwist"
+
+[[lean_lib]]
+name = "TargetCurve"
+
+[[lean_lib]]
+name = "TargetCentralizer"
+
+[[lean_lib]]
+name = "TargetGeometric"
+
+[[lean_lib]]
+name = "TargetNormalized"
+
+[[lean_lib]]
+name = "TargetLocal"
+
+[[lean_lib]]
+name = "TargetAxis"
+
+[[lean_lib]]
+name = "TargetBranch"
+
+[[lean_lib]]
+name = "TargetOrdinaryAt"
+
+[[lean_lib]]
+name = "TargetChange"
+
+[[lean_lib]]
+name = "TargetResult"
+
+[[lean_lib]]
+name = "TargetCharts"
+
+[[lean_lib]]
+name = "TargetJoint"
+
+[[lean_lib]]
+name = "PhaseTwo"
+
+[[lean_lib]]
+name = "TargetLetter"
+
+[[lean_lib]]
+name = "TargetAnchor"
+
+[[lean_lib]]
+name = "TargetPsiLetter"
+
+[[lean_lib]]
+name = "TargetDirection"

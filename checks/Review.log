@@ -1,0 +1,90 @@
+9d148a049aad0ac8319c2eff1ac3b42fd69058f227106d1e6e7d840b34123d60  checks/Review.lean
+Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+IndependentPhaseOne.D4C3 {R M N : Type} [AddCommGroup M] [Module ℂ M] [AddCommGroup N] [Module ℂ N]
+  {P : RootPairing R ℂ M N} {Δ : Type} [Group Δ] [Finite Δ] (η : Δ →* P.Aut) {B : P.Base}
+  (pin : Liu1912.Cartan.Based.Xmin.Pinned η B) [P.IsCrystallographic] [P.IsRootSystem] [Fintype R] [P.IsReduced]
+  {X Y V : AlgebraicGeometry.Scheme} {f : Y ⟶ X} {ρ : Liu1912.Cartan.Based.GroupOf η →* CategoryTheory.Aut Y}
+  {U : X.Opens} (reg : Liu1912.CurveScheme.RegularPart f ρ U) (π : X ⟶ AlgebraicGeometry.Spec ↧ℂ)
+  [AlgebraicGeometry.Smooth π] [AlgebraicGeometry.IsProper π] [ConnectedSpace ↥X]
+  [AlgebraicGeometry.Smooth (CategoryTheory.CategoryStruct.comp f π)]
+  [AlgebraicGeometry.IsProper (CategoryTheory.CategoryStruct.comp f π)] (hdim : topologicalKrullDim ↥X = 1)
+  (hdimY : topologicalKrullDim ↥Y ≤ 1) (p : V ⟶ ↑U) [AlgebraicGeometry.IsFinite p] [Nonempty ↥V] (i : V ⟶ Y)
+  [AlgebraicGeometry.IsOpenImmersion i] (hi : DenseRange ⇑i)
+  (hc : CategoryTheory.CategoryStruct.comp i f = CategoryTheory.CategoryStruct.comp p U.ι)
+  (τ : Liu1912.Cartan.Based.GroupOf η →* CategoryTheory.Aut V)
+  (hτ :
+    ∀ (g : Liu1912.Cartan.Based.GroupOf η),
+      CategoryTheory.CategoryStruct.comp i (ρ g).asIso.hom = CategoryTheory.CategoryStruct.comp (τ g).asIso.hom i)
+  (hf : ∀ (g : Liu1912.Cartan.Based.GroupOf η), CategoryTheory.CategoryStruct.comp (ρ g).asIso.hom f = f)
+  (branch :
+    ∀ (y : ↥Y),
+      IsClosed {f y} →
+        f y ∉ U →
+          ∃ α, Liu1912.CurveScheme.ExactInertia ρ y (Liu1912.Cartan.Based.mirror (Liu1912.Cartan.Based.embed η) α))
+  {ι : Fin 4 ≃ ↥B.support} (c : Liu1912.Cartan.Based.Xmin.Numbered B ι Liu1912.D4.table) (hd : Nat.card Δ = 3) :
+  Liu1912.CurveScheme.SourceComparison π p i τ hf (Liu1912.Cartan.Based.walls (Liu1912.Cartan.Based.embed η) B ι)
+    Liu1912.D4.table
+'IndependentPhaseOne.D4C3' depends on axioms: [propext, Classical.choice, Quot.sound]
+IndependentPhaseOne.D4S3 {R M N : Type} [AddCommGroup M] [Module ℂ M] [AddCommGroup N] [Module ℂ N]
+  {P : RootPairing R ℂ M N} {Δ : Type} [Group Δ] [Finite Δ] (η : Δ →* P.Aut) {B : P.Base}
+  (pin : Liu1912.Cartan.Based.Xmin.Pinned η B) [P.IsCrystallographic] [P.IsRootSystem] [Fintype R] [P.IsReduced]
+  {X Y V : AlgebraicGeometry.Scheme} {f : Y ⟶ X} {ρ : Liu1912.Cartan.Based.GroupOf η →* CategoryTheory.Aut Y}
+  {U : X.Opens} (reg : Liu1912.CurveScheme.RegularPart f ρ U) (π : X ⟶ AlgebraicGeometry.Spec ↧ℂ)
+  [AlgebraicGeometry.Smooth π] [AlgebraicGeometry.IsProper π] [ConnectedSpace ↥X]
+  [AlgebraicGeometry.Smooth (CategoryTheory.CategoryStruct.comp f π)]
+  [AlgebraicGeometry.IsProper (CategoryTheory.CategoryStruct.comp f π)] (hdim : topologicalKrullDim ↥X = 1)
+  (hdimY : topologicalKrullDim ↥Y ≤ 1) (p : V ⟶ ↑U) [AlgebraicGeometry.IsFinite p] [Nonempty ↥V] (i : V ⟶ Y)
+  [AlgebraicGeometry.IsOpenImmersion i] (hi : DenseRange ⇑i)
+  (hc : CategoryTheory.CategoryStruct.comp i f = CategoryTheory.CategoryStruct.comp p U.ι)
+  (τ : Liu1912.Cartan.Based.GroupOf η →* CategoryTheory.Aut V)
+  (hτ :
+    ∀ (g : Liu1912.Cartan.Based.GroupOf η),
+      CategoryTheory.CategoryStruct.comp i (ρ g).asIso.hom = CategoryTheory.CategoryStruct.comp (τ g).asIso.hom i)
+  (hf : ∀ (g : Liu1912.Cartan.Based.GroupOf η), CategoryTheory.CategoryStruct.comp (ρ g).asIso.hom f = f)
+  (branch :
+    ∀ (y : ↥Y),
+      IsClosed {f y} →
+        f y ∉ U →
+          ∃ α, Liu1912.CurveScheme.ExactInertia ρ y (Liu1912.Cartan.Based.mirror (Liu1912.Cartan.Based.embed η) α))
+  {ι : Fin 4 ≃ ↥B.support} (c : Liu1912.Cartan.Based.Xmin.Numbered B ι Liu1912.D4.table) (hd : Nat.card Δ = 6) :
+  (∃ δ, ∀ (t : Fin 24), SemidirectProduct.inr δ • t = Liu1912.D4.swap t) ∧
+    Liu1912.CurveScheme.SourceComparison π p i τ hf (Liu1912.Cartan.Based.walls (Liu1912.Cartan.Based.embed η) B ι)
+      Liu1912.D4.table
+'IndependentPhaseOne.D4S3' depends on axioms: [propext, Classical.choice, Quot.sound]
+IndependentPhaseOne.E6C2 {R M N : Type} [AddCommGroup M] [Module ℂ M] [AddCommGroup N] [Module ℂ N]
+  {P : RootPairing R ℂ M N} {Δ : Type} [Group Δ] [Finite Δ] (η : Δ →* P.Aut) {B : P.Base}
+  (pin : Liu1912.Cartan.Based.Xmin.Pinned η B) [P.IsCrystallographic] [P.IsRootSystem] [Fintype R] [P.IsReduced]
+  {X Y V : AlgebraicGeometry.Scheme} {f : Y ⟶ X} {ρ : Liu1912.Cartan.Based.GroupOf η →* CategoryTheory.Aut Y}
+  {U : X.Opens} (reg : Liu1912.CurveScheme.RegularPart f ρ U) (π : X ⟶ AlgebraicGeometry.Spec ↧ℂ)
+  [AlgebraicGeometry.Smooth π] [AlgebraicGeometry.IsProper π] [ConnectedSpace ↥X]
+  [AlgebraicGeometry.Smooth (CategoryTheory.CategoryStruct.comp f π)]
+  [AlgebraicGeometry.IsProper (CategoryTheory.CategoryStruct.comp f π)] (hdim : topologicalKrullDim ↥X = 1)
+  (hdimY : topologicalKrullDim ↥Y ≤ 1) (p : V ⟶ ↑U) [AlgebraicGeometry.IsFinite p] [Nonempty ↥V] (i : V ⟶ Y)
+  [AlgebraicGeometry.IsOpenImmersion i] (hi : DenseRange ⇑i)
+  (hc : CategoryTheory.CategoryStruct.comp i f = CategoryTheory.CategoryStruct.comp p U.ι)
+  (τ : Liu1912.Cartan.Based.GroupOf η →* CategoryTheory.Aut V)
+  (hτ :
+    ∀ (g : Liu1912.Cartan.Based.GroupOf η),
+      CategoryTheory.CategoryStruct.comp i (ρ g).asIso.hom = CategoryTheory.CategoryStruct.comp (τ g).asIso.hom i)
+  (hf : ∀ (g : Liu1912.Cartan.Based.GroupOf η), CategoryTheory.CategoryStruct.comp (ρ g).asIso.hom f = f)
+  (branch :
+    ∀ (y : ↥Y),
+      IsClosed {f y} →
+        f y ∉ U →
+          ∃ α, Liu1912.CurveScheme.ExactInertia ρ y (Liu1912.Cartan.Based.mirror (Liu1912.Cartan.Based.embed η) α))
+  {ι : Fin 6 ≃ ↥B.support} (c : Liu1912.Cartan.Based.Xmin.Numbered B ι Liu1912.E6.table) (hd : Nat.card Δ = 2) :
+  Liu1912.CurveScheme.SourceComparison π p i τ hf (Liu1912.Cartan.Based.walls (Liu1912.Cartan.Based.embed η) B ι)
+    Liu1912.E6.table
+'IndependentPhaseOne.E6C2' depends on axioms: [propext, Classical.choice, Quot.sound]
+IndependentPhaseOne.d_pair :
+  Liu1912.D4.table.s 0 1 = 1 ∧
+    Liu1912.D4.table.s 0 22 = 22 ∧ ∀ (i : Fin 4), Liu1912.D4.table.label 1 i + Liu1912.D4.table.label 22 i = 0
+'IndependentPhaseOne.d_pair' depends on axioms: [propext, Quot.sound]
+IndependentPhaseOne.e_pair :
+  Liu1912.E6.table.s 0 1 = 1 ∧
+    Liu1912.E6.table.s 0 52 = 52 ∧ ∀ (i : Fin 6), Liu1912.E6.table.label 1 i + Liu1912.E6.table.label 52 i = 0
+'IndependentPhaseOne.e_pair' depends on axioms: [propext, Quot.sound]
+IndependentPhaseOne.noShift {F E : Type} [Field F] [CommRing E] [Algebra F E] [Algebra F Liu1912.Quadratic.L] (a : Eˣ)
+  (f : E →ₐ[F] Liu1912.Quadratic.L) (z : Liu1912.Quadratic.L) (hz : z ≠ 1) : f ↑a ≠ z * f ↑a
+'IndependentPhaseOne.noShift' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Review
